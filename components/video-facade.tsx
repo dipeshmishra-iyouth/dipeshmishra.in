@@ -28,7 +28,7 @@ export function VideoFacade({ id, title, playLabel }: VideoFacadeProps) {
             sizes="(min-width: 1024px) 380px, 90vw"
             className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
           />
-          <span className="absolute bottom-4 left-4 inline-flex size-12 items-center justify-center rounded-full bg-saffron-700 text-white">
+          <span className="absolute bottom-4 left-4 inline-flex size-12 items-center justify-center rounded-full bg-navy-700 text-white">
             <PlayIcon size={18} />
           </span>
         </button>

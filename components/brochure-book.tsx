@@ -28,7 +28,7 @@ export type BrochureLabels = {
 
 type BrochureBookProps = { alt: string; caption: string; labels: BrochureLabels };
 
-const ROUND = "inline-flex size-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-lg hover:bg-peach-50 disabled:opacity-40";
+const ROUND = "inline-flex size-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-lg hover:bg-ice-50 disabled:opacity-40";
 
 /** Brochure cover. Desktop: opens a book whose leaves turn in 3D through all four pages. Phones: offers the PDF. */
 export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
@@ -102,11 +102,11 @@ export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
         <HoverTilt aspect={`${PAGE_W} / ${PAGE_H}`}>
           <Image src={PAGES[0]} alt={alt} fill sizes="(min-width: 1024px) 26vw, 45vw" className="object-cover" />
         </HoverTilt>
-        <span className="absolute bottom-3 right-3 inline-flex size-10 items-center justify-center rounded-full bg-saffron-700 text-white shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-110">
+        <span className="absolute bottom-3 right-3 inline-flex size-10 items-center justify-center rounded-full bg-navy-700 text-white shadow-lg transition-transform duration-[var(--duration-fast)] group-hover:scale-110">
           <BookIcon size={18} />
         </span>
       </button>
-      <figcaption className="mt-3 text-sm text-peach-100">{caption}</figcaption>
+      <figcaption className="mt-3 text-sm text-butter-100">{caption}</figcaption>
 
       <dialog
         ref={book}
@@ -130,7 +130,7 @@ export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
           <button type="button" onClick={() => turn(-1)} disabled={step === 0} aria-label={labels.prev} className={ROUND}>
             <ChevronLeftIcon />
           </button>
-          <a href={PDF} download className="inline-flex min-h-11 items-center rounded-full bg-saffron-700 px-5 text-sm font-semibold text-white hover:bg-saffron-800">
+          <a href={PDF} download className="inline-flex min-h-11 items-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-5 text-sm font-semibold">
             {labels.download}
           </a>
           <button type="button" onClick={() => turn(1)} disabled={step === LAST} aria-label={labels.next} className={ROUND}>
@@ -152,7 +152,7 @@ export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
             href={PDF}
             download
             onClick={() => sheet.current?.close()}
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-saffron-700 px-6 font-semibold text-white"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-6 font-semibold"
           >
             {labels.download}
           </a>

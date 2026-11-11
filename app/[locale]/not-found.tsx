@@ -7,12 +7,12 @@ export default async function NotFound() {
   const locale = await getLocale();
   const copy = notFoundContent[locale];
   return (
-    <section className="bg-peach-50 py-20 md:py-28" aria-labelledby="not-found-h">
+    <section className="bg-ice-50 py-20 md:py-28" aria-labelledby="not-found-h">
       <PageMotion />
       <Container className="flex flex-col items-center gap-6 text-center">
-        <p data-enter aria-hidden="true" className="font-serif text-[clamp(4.5rem,3rem+8vw,6rem)] leading-none text-saffron-500">
+        <p data-enter aria-hidden="true" className="font-serif text-[clamp(4.5rem,3rem+8vw,6rem)] leading-none text-cobalt-600">
           4
-          <span className="ring-breathe mx-[0.04em] inline-block size-[0.72em] rounded-full border-[0.12em] border-saffron-500 align-[-0.03em]" />4
+          <span className="ring-breathe mx-[0.04em] inline-block size-[0.72em] rounded-full border-[0.12em] border-cobalt-400 align-[-0.03em]" />4
         </p>
         <h1 id="not-found-h" data-enter className="font-serif text-display-l">
           {copy.title}

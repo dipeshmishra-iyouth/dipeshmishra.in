@@ -36,7 +36,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
             onClick={() => setActive(tab.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={`min-h-11 rounded-full px-6 text-[15px] font-semibold transition-colors duration-[var(--duration-quick)] ${
-              active === tab.id ? "bg-saffron-700 text-white" : "border border-line text-ink-900 hover:border-saffron-700 hover:text-saffron-700"
+              active === tab.id ? "bg-navy-700 text-white" : "border border-line text-ink-900 hover:border-cobalt-700 hover:text-cobalt-700"
             }`}
           >
             {tab.label}

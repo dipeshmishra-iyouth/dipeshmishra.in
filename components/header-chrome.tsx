@@ -63,7 +63,7 @@ export function HeaderChrome({ items, partner, socials, labels, brand, langSwitc
             aria-label={labels.open}
             aria-haspopup="dialog"
             aria-expanded={open}
-            className="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-ink-900 hover:bg-peach-50 lg:hidden"
+            className="-ml-2 inline-flex size-11 items-center justify-center rounded-full text-ink-900 hover:bg-ice-50 lg:hidden"
           >
             <MenuIcon />
           </button>
@@ -77,7 +77,7 @@ export function HeaderChrome({ items, partner, socials, labels, brand, langSwitc
                 <Link
                   href={item.href}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
-                  className="nav-link py-2 hover:text-saffron-700 aria-[current=page]:text-saffron-700"
+                  className="nav-link py-2 hover:text-cobalt-700 aria-[current=page]:text-cobalt-700"
                 >
                   {item.label}
                 </Link>
@@ -91,7 +91,7 @@ export function HeaderChrome({ items, partner, socials, labels, brand, langSwitc
           <MagnetButton wrapperClassName="hidden sm:inline-block">
             <Link
               href={partner.href}
-              className="inline-flex min-h-11 items-center rounded-full bg-saffron-700 px-5 text-sm font-semibold text-white transition-colors duration-[var(--duration-quick)] hover:bg-saffron-800"
+              className="inline-flex min-h-11 items-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-5 text-sm font-semibold transition-colors duration-[var(--duration-quick)]"
             >
               {partner.label}
             </Link>
@@ -113,7 +113,7 @@ export function HeaderChrome({ items, partner, socials, labels, brand, langSwitc
               <Link
                 href={partner.href}
                 onClick={closeMenu}
-                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-saffron-700 px-5 text-sm font-semibold text-white hover:bg-saffron-800"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-5 text-sm font-semibold"
               >
                 {partner.label}
               </Link>

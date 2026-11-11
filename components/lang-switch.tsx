@@ -22,7 +22,7 @@ export function LangSwitch({ locale, label }: LangSwitchProps) {
       onClick={() => {
         document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=31536000; samesite=lax`;
       }}
-      className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink-700 hover:border-saffron-700 hover:text-saffron-700"
+      className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink-700 hover:border-cobalt-700 hover:text-cobalt-700"
     >
       {target === "hi" ? "हिं" : "EN"}
     </Link>

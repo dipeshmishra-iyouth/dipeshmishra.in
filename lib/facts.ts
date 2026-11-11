@@ -3,7 +3,7 @@ export const facts = {
   liveStores: 30,
   foundedCyfCasa: 2012,
   foundedIyouth: 2026,
-  email: "dipeshmishra.iyouth@gmail.com",
+  email: "contact@dipeshmishra.in",
   phone: "+91 79878 52989",
   whatsapp: "917987852989",
   storeHelpline: "+91 75090 66690",

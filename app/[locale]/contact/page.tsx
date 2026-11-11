@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
   const copy = contactContent[locale];
   const formCopy = { form: copy.form, errors: copy.errors, success: copy.success };
   const row = "flex items-start gap-3";
-  const icon = "mt-1 shrink-0 text-saffron-700";
+  const icon = "mt-1 shrink-0 text-cobalt-700";
   return (
     <section className="py-14 md:py-20" aria-label={copy.hero.kicker}>
       <PageMotion />
@@ -36,7 +36,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
           <div data-enter>
             <SectionHead as="h1" kicker={copy.hero.kicker} title={copy.hero.title} />
           </div>
-          <p data-enter className="border-l-4 border-saffron-500 pl-5 text-lead font-semibold text-ink-700">
+          <p data-enter className="border-l-4 border-cobalt-400 pl-5 text-lead font-semibold text-ink-700">
             {copy.hero.note}
           </p>
           <ul data-stagger className="space-y-4">
@@ -51,7 +51,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
               <PhoneIcon className={icon} />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-wide">{copy.details.phone}</p>
-                <a href={`tel:${facts.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center font-semibold text-ink-900 hover:text-saffron-700">
+                <a href={`tel:${facts.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center font-semibold text-ink-900 hover:text-cobalt-700">
                   {facts.phone}
                 </a>
               </div>
@@ -65,7 +65,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${copy.details.whatsapp}, ${dict.a11y.external}`}
-                  className="inline-flex min-h-11 items-center font-semibold text-ink-900 hover:text-saffron-700"
+                  className="inline-flex min-h-11 items-center font-semibold text-ink-900 hover:text-cobalt-700"
                 >
                   {facts.phone}
                 </a>

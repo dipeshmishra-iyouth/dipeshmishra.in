@@ -1,4 +1,4 @@
-/* Burger menu: layered slide-in panel. Colours come from the Saffron Seva tokens. */
+/* Burger menu: layered slide-in panel. Colours come from the Ice & Butter tokens. */
 .sm-dialog {
   position: fixed;
   inset: 0;
@@ -30,11 +30,11 @@
   position: absolute;
   inset: 0;
 }
-.sm-layer-saffron {
-  background: var(--color-saffron-500);
+.sm-layer-cobalt {
+  background: var(--color-cobalt-400);
 }
-.sm-layer-teal {
-  background: var(--color-teal-900);
+.sm-layer-navy {
+  background: var(--color-navy-700);
 }
 .sm-panel {
   position: absolute;
@@ -44,7 +44,7 @@
   width: min(100%, 480px);
   padding: 1rem 1.5rem 2rem;
   overflow-y: auto;
-  background: var(--color-peach-50);
+  background: var(--color-ice-50);
 }
 .sm-close {
   display: inline-flex;
@@ -58,7 +58,7 @@
   transition: background-color var(--duration-quick) var(--ease-smooth-out);
 }
 .sm-close:hover {
-  background: var(--color-peach-100);
+  background: var(--color-ice-100);
 }
 
 .sm-list {
@@ -86,7 +86,7 @@
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 .sm-link:hover {
-  color: var(--color-saffron-700);
+  color: var(--color-cobalt-700);
 }
 .sm-label {
   display: inline-block;
@@ -99,7 +99,7 @@
   right: 0;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  color: var(--color-saffron-700);
+  color: var(--color-cobalt-700);
   pointer-events: none;
 }
 
@@ -111,7 +111,7 @@
   margin: 0 0 0.5rem;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-saffron-700);
+  color: var(--color-cobalt-700);
 }
 .sm-social-list {
   display: flex;
@@ -130,5 +130,5 @@
   transition: color var(--duration-quick) var(--ease-smooth-out);
 }
 .sm-social-link:hover {
-  color: var(--color-saffron-700);
+  color: var(--color-cobalt-700);
 }

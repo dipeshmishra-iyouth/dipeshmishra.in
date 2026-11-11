@@ -46,7 +46,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
   ];
 
   return (
-    <footer className="bg-peach-100 pb-24 pt-14 text-[15px]">
+    <footer className="bg-ice-100 pb-24 pt-14 text-[15px]">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:grid-cols-2 md:px-6 lg:grid-cols-4 lg:px-8">
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
@@ -57,7 +57,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
                   <Link
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex min-h-11 items-center hover:text-saffron-700"
+                    className="inline-flex min-h-11 items-center hover:text-cobalt-700"
                   >
                     {l.label}
                   </Link>
@@ -73,7 +73,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
               <CopyEmail email={facts.email} copyLabel={dict.a11y.copy} copiedLabel={dict.a11y.copied} />
             </li>
             <li>
-              <a href={`tel:${facts.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center hover:text-saffron-700">
+              <a href={`tel:${facts.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center hover:text-cobalt-700">
                 {facts.phone}
               </a>
             </li>
@@ -94,7 +94,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
-                className="inline-flex size-11 items-center justify-center rounded-full text-ink-700 hover:bg-white hover:text-saffron-700"
+                className="inline-flex size-11 items-center justify-center rounded-full text-ink-700 hover:bg-white hover:text-cobalt-700"
               >
                 <Icon />
               </a>

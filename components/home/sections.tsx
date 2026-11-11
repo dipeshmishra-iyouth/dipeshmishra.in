@@ -19,13 +19,13 @@ const SECTION = "py-16 md:py-24";
 
 export function ProofStrip({ items }: { items: HomeContent["proof"] }) {
   return (
-    <section aria-label="Highlights" className="border-y border-line bg-peach-50">
+    <section aria-label="Highlights" className="border-y border-line bg-ice-50">
       <Container>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4">
           {items.map((item) => (
             <div key={item.id} className="flex min-w-0 flex-col">
               <dt className="order-2 mt-1 text-[15px]">{item.label}</dt>
-              <dd className="order-1 font-serif text-display-l text-saffron-500">
+              <dd className="order-1 font-serif text-display-l text-cobalt-600">
                 {item.id === "stores" ? <CountUp value={item.value} /> : item.value}
               </dd>
             </div>
@@ -69,22 +69,22 @@ export function Ventures({ locale, copy }: { locale: Locale; copy: HomeContent["
 
 export function StoreBand({ locale, copy, dict }: { locale: Locale; copy: HomeContent["store"]; dict: Dictionary }) {
   return (
-    <section className="bg-teal-900 py-16 md:py-24" aria-labelledby="store-h">
+    <section className="bg-navy-700 py-16 md:py-24" aria-labelledby="store-h">
       <Container className="space-y-12">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
           <div className="min-w-0">
-            <p className="text-kicker font-bold text-peach-100">{copy.kicker}</p>
+            <p className="text-kicker font-bold text-butter-100">{copy.kicker}</p>
             <h2 id="store-h" className="mt-2 font-serif text-display-l text-white [overflow-wrap:break-word]">
               {copy.title}
             </h2>
-            <p className="mt-6 max-w-xl border-l-4 border-saffron-500 pl-5 text-lead font-semibold text-white">{copy.note}</p>
+            <p className="mt-6 max-w-xl border-l-4 border-cobalt-400 pl-5 text-lead font-semibold text-white">{copy.note}</p>
           </div>
           <div className="grid grid-cols-2 items-start gap-4 sm:gap-6">
             <figure className="min-w-0">
               <HoverTilt aspect="4 / 5">
                 <Image src="/media/gallery/ribbon-4x5.webp" alt={copy.photoAlt} fill sizes="(min-width: 1024px) 26vw, 45vw" className="object-cover" />
               </HoverTilt>
-              <figcaption className="mt-3 text-sm text-peach-100">{copy.meetingCaption}</figcaption>
+              <figcaption className="mt-3 text-sm text-butter-100">{copy.meetingCaption}</figcaption>
             </figure>
             <BrochureBook alt={copy.brochureAlt} caption={copy.brochureCaption} labels={copy.brochureLabels} />
           </div>
@@ -102,7 +102,7 @@ export function StoreBand({ locale, copy, dict }: { locale: Locale; copy: HomeCo
           </ButtonLink>
           <Link
             href={`/${locale}/iyouth-store`}
-            className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 hover:text-peach-100"
+            className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4 hover:text-butter-100"
           >
             {copy.story}
           </Link>
@@ -123,7 +123,7 @@ export function Bento({ locale, copy, dict }: { locale: Locale; copy: HomeConten
             <p className="font-serif text-display-m text-ink-900">{copy.equation}</p>
           </BentoTile>
 
-          <BentoTile label={copy.manLabel} tone="teal" href={p("about")} className="min-h-80 md:row-span-2">
+          <BentoTile label={copy.manLabel} tone="sky" href={p("about")} className="min-h-80 md:row-span-2">
             <Image src="/media/gallery/speaking-close-4x5.webp" alt={copy.manAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="-z-10 object-cover object-top" />
             <p className="mt-auto rounded-2xl bg-white/90 p-4 font-serif text-xl text-ink-900">{copy.manTitle}</p>
           </BentoTile>
@@ -132,16 +132,16 @@ export function Bento({ locale, copy, dict }: { locale: Locale; copy: HomeConten
             <p className="text-lead font-semibold text-ink-900">{copy.servicesTitle}</p>
           </BentoTile>
 
-          <BentoTile label={copy.watchLabel} tone="teal" href={p("media")}>
+          <BentoTile label={copy.watchLabel} tone="sky" href={p("media")}>
             <p className="flex items-center gap-3 font-semibold text-ink-900">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-saffron-700 text-white">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-700 text-white">
                 <PlayIcon size={16} />
               </span>
               {copy.watchTitle}
             </p>
           </BentoTile>
 
-          <BentoTile tone="saffron" className="md:col-span-2">
+          <BentoTile tone="navy" className="md:col-span-2">
             <p lang="hi" className="font-serif text-display-l text-white">
               {dict.home.slogan}
             </p>
@@ -154,7 +154,7 @@ export function Bento({ locale, copy, dict }: { locale: Locale; copy: HomeConten
 
 export function Platforms({ copy, dict }: { copy: HomeContent["platforms"]; dict: Dictionary }) {
   return (
-    <section className={`${SECTION} bg-peach-50`} aria-labelledby="platforms-h">
+    <section className={`${SECTION} bg-ice-50`} aria-labelledby="platforms-h">
       <Container className="space-y-10">
         <SectionHead id="platforms-h" kicker={copy.kicker} title={copy.title} />
         <Marquee label={copy.kicker} pauseLabel={dict.a11y.pauseMotion} resumeLabel={dict.a11y.resumeMotion} secondsPerItem={5}>
@@ -200,8 +200,8 @@ export function Vision({ locale, copy }: { locale: Locale; copy: HomeContent["vi
         <SectionHead id="vision-h" kicker={copy.kicker} title={copy.title} />
         <ol className="grid gap-8 md:grid-cols-4 md:gap-6">
           {copy.phases.map((text, i) => (
-            <li key={text} className="relative min-w-0 border-t-4 border-saffron-500 pt-4">
-              <span className="font-serif text-display-m text-saffron-500">{String(i + 1).padStart(2, "0")}</span>
+            <li key={text} className="relative min-w-0 border-t-4 border-cobalt-400 pt-4">
+              <span className="font-serif text-display-m text-cobalt-600">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-2 font-semibold text-ink-900">{text}</p>
             </li>
           ))}
@@ -214,7 +214,7 @@ export function Vision({ locale, copy }: { locale: Locale; copy: HomeContent["vi
 
 export function Connect({ locale, copy }: { locale: Locale; copy: HomeContent["connect"] }) {
   return (
-    <section className="relative isolate overflow-hidden bg-peach-50 py-20 md:py-28" aria-labelledby="connect-h">
+    <section className="relative isolate overflow-hidden bg-ice-50 py-20 md:py-28" aria-labelledby="connect-h">
       <Container className="grid items-center gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0">
           <h2 id="connect-h" className="font-serif text-display-l">
@@ -227,7 +227,7 @@ export function Connect({ locale, copy }: { locale: Locale; copy: HomeContent["c
         </div>
         <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-xs">
           <RibbonLoop text={copy.ribbon} />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-teal-50">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-ice-100">
             <Image src="/media/dipesh-sea.webp" alt={copy.photoAlt} fill sizes="320px" className="object-cover object-top" />
           </div>
         </div>

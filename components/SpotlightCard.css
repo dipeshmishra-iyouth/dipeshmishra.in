@@ -41,7 +41,7 @@
 
 .spotlight-card__border {
   z-index: 1;
-  background: var(--spotlight-card-border, var(--color-line, #ece7e3));
+  background: var(--spotlight-card-border, var(--color-line, #d9e6f4));
 }
 
 .spotlight-card__edge {

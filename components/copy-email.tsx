@@ -23,14 +23,14 @@ export function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailProps) {
 
   return (
     <span className="relative inline-flex items-center gap-1">
-      <a href={`mailto:${email}`} className="font-semibold text-ink-900 underline-offset-4 hover:text-saffron-700 hover:underline">
+      <a href={`mailto:${email}`} className="font-semibold text-ink-900 underline-offset-4 hover:text-cobalt-700 hover:underline">
         {email}
       </a>
       <button
         type="button"
         onClick={copy}
         aria-label={copyLabel}
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink-700 hover:bg-peach-50 hover:text-saffron-700"
+        className="inline-flex size-11 items-center justify-center rounded-full text-ink-700 hover:bg-ice-50 hover:text-cobalt-700"
       >
         {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
       </button>

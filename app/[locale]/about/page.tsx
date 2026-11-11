@@ -24,7 +24,7 @@ export default async function AboutPage() {
         title={copy.hero.title}
         note={copy.hero.roles}
         aside={
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-teal-50 sm:max-w-xs">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-ice-100 sm:max-w-xs">
             <Image src="/media/dipesh-sea.webp" alt={copy.hero.portraitAlt} fill priority sizes="320px" className="object-cover object-top" />
           </div>
         }
@@ -43,8 +43,8 @@ export default async function AboutPage() {
               <figcaption className="mt-2 text-sm">{copy.bio.fieldCaption}</figcaption>
             </figure>
           </div>
-          <blockquote className="self-start rounded-[var(--radius-card)] bg-peach-50 p-8 lg:sticky lg:top-24">
-            <span aria-hidden="true" className="font-serif text-6xl leading-none text-saffron-500">
+          <blockquote className="self-start rounded-[var(--radius-card)] bg-ice-50 p-8 lg:sticky lg:top-24">
+            <span aria-hidden="true" className="font-serif text-6xl leading-none text-cobalt-600">
               “
             </span>
             <p className="font-quote text-hero-quote text-ink-900">{copy.bio.quote}</p>
@@ -52,17 +52,17 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-peach-50 py-16 md:py-24" aria-labelledby="beliefs-h">
+      <section className="bg-ice-50 py-16 md:py-24" aria-labelledby="beliefs-h">
         <Container className="space-y-10">
           <SectionHead id="beliefs-h" kicker={copy.beliefs.kicker} title={copy.beliefs.title} />
           <ol data-stagger className="grid gap-4 md:grid-cols-2">
             {copy.beliefs.pillars.map((pillar, i) => (
               <li key={pillar.title} className="lift rounded-[var(--radius-card)] bg-white p-6 md:p-8">
-                <span className="font-serif text-display-l text-saffron-500">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-display-l text-cobalt-600">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 text-xl font-bold">{pillar.title}</h3>
                 <ul className="mt-4 space-y-2">
                   {pillar.points.map((point) => (
-                    <li key={point} className="border-l-2 border-saffron-500 pl-3">
+                    <li key={point} className="border-l-2 border-cobalt-400 pl-3">
                       {point}
                     </li>
                   ))}
@@ -73,9 +73,9 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-saffron-700 py-16 text-white md:py-20" aria-label={copy.model.kicker}>
+      <section className="bg-navy-700 py-16 text-white md:py-20" aria-label={copy.model.kicker}>
         <Container>
-          <p className="text-kicker font-bold text-peach-100">{copy.model.kicker}</p>
+          <p className="text-kicker font-bold text-butter-100">{copy.model.kicker}</p>
           <p data-reveal className="mt-3 max-w-4xl font-serif text-display-xl text-white [overflow-wrap:break-word]">{copy.model.equation}</p>
         </Container>
       </section>

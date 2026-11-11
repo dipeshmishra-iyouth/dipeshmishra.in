@@ -12,7 +12,8 @@ const DEFAULT_FROM = "Website <noreply@dipeshmishra.in>";
 const read = (data: FormData, key: string) => String(data.get(key) ?? "").trim();
 
 async function deliver(values: Record<string, string>): Promise<boolean> {
-  const to = process.env.CONTACT_TO ?? facts.email;
+  // Same address the site shows; no env override, so a stale host setting cannot reroute enquiries.
+  const to = facts.email;
   const subject = `Website enquiry (${values.topic}) from ${values.name.replace(/\s+/g, " ")}`;
   const text = [`Name: ${values.name}`, `Email: ${values.email}`, `Phone: ${values.phone || "-"}`, `Topic: ${values.topic}`, "", values.message].join("\n");
 

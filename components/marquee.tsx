@@ -25,7 +25,7 @@ export function Marquee({ label, pauseLabel, resumeLabel, tone = "light", second
   const toggle =
     tone === "dark"
       ? "bg-white/10 text-white hover:bg-white/20"
-      : "border border-line bg-white text-ink-900 hover:border-saffron-700 hover:text-saffron-700";
+      : "border border-line bg-white text-ink-900 hover:border-cobalt-700 hover:text-cobalt-700";
   const vars = { "--marquee-copies": COPIES, "--marquee-duration": `${children.length * secondsPerItem}s` } as CSSProperties;
 
   return (

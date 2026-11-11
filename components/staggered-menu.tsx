@@ -133,8 +133,8 @@ export default function StaggeredMenu({ open, onClose, onClosed, items, socials,
     >
       <div ref={scrim} className="sm-scrim" aria-hidden="true" />
       <div ref={layers} className="sm-layers" aria-hidden="true">
-        <div className="sm-layer sm-layer-saffron" />
-        <div className="sm-layer sm-layer-teal" />
+        <div className="sm-layer sm-layer-cobalt" />
+        <div className="sm-layer sm-layer-navy" />
       </div>
       <div ref={panel} className="sm-panel">
         <div className="flex justify-end">

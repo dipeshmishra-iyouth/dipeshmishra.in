@@ -8,7 +8,7 @@ import { TOPICS, type ContactField, type ContactState, type Topic } from "@/lib/
 type ContactFormProps = { copy: Pick<ContactContent, "form" | "errors" | "success">; initialTopic: Topic };
 
 const INPUT =
-  "mt-1 block min-h-11 w-full rounded-xl border border-ink-400 bg-white px-4 py-2 text-ink-900 transition-colors duration-[var(--duration-quick)] hover:border-ink-700 focus:border-saffron-700 aria-[invalid=true]:animate-[field-shake_300ms_ease-in-out] aria-[invalid=true]:border-saffron-800 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-saffron-800";
+  "mt-1 block min-h-11 w-full rounded-xl border border-ink-400 bg-white px-4 py-2 text-ink-900 transition-colors duration-[var(--duration-quick)] hover:border-ink-700 focus:border-cobalt-700 aria-[invalid=true]:animate-[field-shake_300ms_ease-in-out] aria-[invalid=true]:border-danger aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-danger";
 
 const IDLE: ContactState = { status: "idle" };
 
@@ -17,8 +17,8 @@ export function ContactForm({ copy, initialTopic }: ContactFormProps) {
 
   if (state.status === "sent") {
     return (
-      <div role="status" className="rounded-[var(--radius-card)] bg-peach-50 p-8">
-        <svg className="check-draw mb-4 size-14 text-teal-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <div role="status" className="rounded-[var(--radius-card)] bg-ice-50 p-8">
+        <svg className="check-draw mb-4 size-14 text-cobalt-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="24" cy="24" r="21" />
           <polyline points="14 25 21 32 34 17" />
         </svg>
@@ -33,7 +33,7 @@ export function ContactForm({ copy, initialTopic }: ContactFormProps) {
   const invalid = (field: ContactField) => failed?.fields.includes(field) ?? false;
   const note = (field: ContactField) =>
     invalid(field) && (
-      <p id={`${field}-err`} role="alert" className="mt-1 text-sm font-semibold text-saffron-800">
+      <p id={`${field}-err`} role="alert" className="mt-1 text-sm font-semibold text-danger">
         {copy.errors[field]}
       </p>
     );
@@ -94,14 +94,14 @@ export function ContactForm({ copy, initialTopic }: ContactFormProps) {
       </div>
 
       {failed?.reason && (
-        <p role="alert" className="font-semibold text-saffron-800">
+        <p role="alert" className="font-semibold text-danger">
           {copy.errors[failed.reason]}
         </p>
       )}
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-saffron-700 px-6 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-[var(--duration-quick)] hover:bg-saffron-800 active:scale-[0.98] disabled:opacity-60"
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-6 py-3 text-[15px] font-semibold transition-[background-color,transform] duration-[var(--duration-quick)]  active:scale-[0.98] disabled:opacity-60"
       >
         {pending && <span aria-hidden="true" className="mr-2 inline-block size-4 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin" />}
         {pending ? copy.form.sending : copy.form.submit}

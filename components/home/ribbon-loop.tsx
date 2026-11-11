@@ -61,8 +61,8 @@ export function RibbonLoop({ text }: RibbonLoopProps) {
           speed={60}
           direction="reverse"
           pauseOnHover={false}
-          ribbonColor="color-mix(in srgb, var(--color-saffron-500) 13%, var(--color-peach-50))"
-          color="var(--color-saffron-500)"
+          ribbonColor="color-mix(in srgb, var(--color-cobalt-400) 13%, var(--color-ice-50))"
+          color="var(--color-cobalt-400)"
         />
       )}
     </div>

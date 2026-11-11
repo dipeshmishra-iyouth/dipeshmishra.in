@@ -21,7 +21,7 @@ export default async function ServicesPage() {
         title={copy.hero.title}
         note={copy.hero.note}
         aside={
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-teal-50 sm:max-w-xs">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-ice-100 sm:max-w-xs">
             <Image src="/media/gallery/speaking-gesture-4x5.webp" alt={copy.hero.photoAlt} fill priority sizes="320px" className="object-cover object-top" />
           </div>
         }
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
                 </div>
                 <ul className="space-y-2">
                   {card.items.map((item) => (
-                    <li key={item} className="border-l-2 border-saffron-500 pl-3">
+                    <li key={item} className="border-l-2 border-cobalt-400 pl-3">
                       {item}
                     </li>
                   ))}
@@ -48,7 +48,7 @@ export default async function ServicesPage() {
                   <h3 className="font-bold text-ink-900">{card.extraTitle}</h3>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {card.extra.map((item) => (
-                      <li key={item} className="rounded-full bg-peach-50 px-4 py-2 text-sm font-semibold text-ink-900">
+                      <li key={item} className="rounded-full bg-ice-50 px-4 py-2 text-sm font-semibold text-ink-900">
                         {item}
                       </li>
                     ))}
