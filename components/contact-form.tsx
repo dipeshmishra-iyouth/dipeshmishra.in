@@ -17,7 +17,7 @@ export function ContactForm({ copy, initialTopic }: ContactFormProps) {
 
   if (state.status === "sent") {
     return (
-      <div role="status" className="rounded-[var(--radius-card)] bg-ice-50 p-8">
+      <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="rounded-[var(--radius-card)] bg-ice-50 p-8 outline-none">
         <svg className="check-draw mb-4 size-14 text-cobalt-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="24" cy="24" r="21" />
           <polyline points="14 25 21 32 34 17" />

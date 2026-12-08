@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { facts } from "@/lib/facts";
 
 // Timeline copy; dates are the confirmed founding years.
 export type JourneyContent = {
@@ -18,7 +19,7 @@ const en: JourneyContent = {
     title: "Journey",
     description: "From the founding of the Chhattisgarh Youth Federation and Adventure Sports Association in 2012 to iYouth Pvt. Ltd. in 2026 and the Vision 2030 roadmap.",
   },
-  hero: { kicker: "Journey", title: "From 2012 to Vision 2030", note: "Fourteen years of youth work, and the four phases ahead." },
+  hero: { kicker: "Journey", title: "From 2012 to Vision 2030", note: "Youth work since 2012, and the four phases ahead." },
   eras: [
     { id: "vision", label: "Vision 2030" },
     { id: "y2026", label: "2026" },
@@ -39,7 +40,7 @@ const en: JourneyContent = {
   y2026: {
     year: "2026",
     title: "iYouth Pvt. Ltd. founded",
-    body: "iYouth Store launched in partnership with District Administration, Bilaspur. More than 30 stores are live, and iyouthjob.in and iyouthstore.in are running.",
+    body: `iYouth Store launched in partnership with District Administration, Bilaspur. More than ${facts.liveStores} stores are live, and iyouthjob.in and iyouthstore.in are running.`,
     photoAlt: "Women and officials cutting a red ribbon at the District Co-ordination Centre",
   },
   y2012: {
@@ -55,7 +56,7 @@ const hi: JourneyContent = {
     title: "यात्रा",
     description: "2012 में छत्तीसगढ़ यूथ फेडरेशन और एडवेंचर स्पोर्ट्स एसोसिएशन की स्थापना से 2026 में आईयूथ प्रा. लि. और विज़न 2030 की रूपरेखा तक।",
   },
-  hero: { kicker: "यात्रा", title: "2012 से विज़न 2030 तक", note: "चौदह साल का युवा कार्य, और आगे के चार चरण।" },
+  hero: { kicker: "यात्रा", title: "2012 से विज़न 2030 तक", note: "2012 से युवा कार्य, और आगे के चार चरण।" },
   eras: [
     { id: "vision", label: "विज़न 2030" },
     { id: "y2026", label: "2026" },
@@ -76,7 +77,7 @@ const hi: JourneyContent = {
   y2026: {
     year: "2026",
     title: "आईयूथ प्रा. लि. की स्थापना",
-    body: "जिला प्रशासन, बिलासपुर के साथ साझेदारी में आईयूथ स्टोर की शुरुआत। 30 से अधिक स्टोर चालू हैं, और iyouthjob.in तथा iyouthstore.in सक्रिय हैं।",
+    body: `जिला प्रशासन, बिलासपुर के साथ साझेदारी में आईयूथ स्टोर की शुरुआत। ${facts.liveStores} से अधिक स्टोर चालू हैं, और iyouthjob.in तथा iyouthstore.in सक्रिय हैं।`,
     photoAlt: "जिला समन्वय केंद्र में महिलाएँ और अधिकारी लाल फीता काटते हुए",
   },
   y2012: {

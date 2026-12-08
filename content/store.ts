@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { facts } from "@/lib/facts";
 
 // iYouth Store model from the current brochure (public/media/brochure/iyouth-store-brochure.pdf, Nov 2026).
 // The Hindi follows the brochure's own wording.
@@ -30,7 +31,7 @@ const en: StoreContent = {
   meta: {
     title: "iYouth Store",
     description:
-      "A multi-category retail store you run yourself. Proven by 30+ women-run stores in Bilaspur district and now open to everyone 18 and over, in two formats from ₹3.50 lakh.",
+      `A multi-category retail store you run yourself. Proven by ${facts.liveStores}+ women-run stores in Bilaspur district and now open to everyone 18 and over, in two formats from ₹3.50 lakh.`,
   },
   hero: {
     kicker: "iYouth Store",
@@ -44,10 +45,10 @@ const en: StoreContent = {
   pilot: {
     kicker: "Bilaspur pilot",
     title: "Tested in the villages first",
-    body: "iYouth Store is not a new experiment. Under the Bilaspur pilot, more than 30 iYouth Stores already run in villages across Bilaspur district, all of them run by women.",
+    body: `iYouth Store is not a new experiment. Under the Bilaspur pilot, more than ${facts.liveStores} iYouth Stores already run in villages across Bilaspur district, all of them run by women.`,
     liveLabel: "live iYouth Stores in Bilaspur district",
     doneTitle: "Pilot phase (complete)",
-    done: ["Run by women entrepreneurs in Bilaspur's villages", "30+ stores running well", "The model has proved it works"],
+    done: ["Run by women entrepreneurs in Bilaspur's villages", `${facts.liveStores}+ stores running well`, "The model has proved it works"],
     openTitle: "Now open to everyone",
     open: ["Young men in villages", "Women in villages", "Entrepreneurs in Bilaspur city", "Anyone who wants to run a store"],
   },
@@ -179,7 +180,7 @@ const hi: StoreContent = {
   meta: {
     title: "आईयूथ स्टोर",
     description:
-      "अपना मल्टी-कैटेगरी रिटेल स्टोर। बिलासपुर जिले में महिलाओं द्वारा संचालित 30+ स्टोर से सिद्ध मॉडल, अब 18 वर्ष या उससे अधिक हर किसी के लिए, ₹3.50 लाख से शुरू दो फॉर्मेट में।",
+      `अपना मल्टी-कैटेगरी रिटेल स्टोर। बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ स्टोर से सिद्ध मॉडल, अब 18 वर्ष या उससे अधिक हर किसी के लिए, ₹3.50 लाख से शुरू दो फॉर्मेट में।`,
   },
   hero: {
     kicker: "आईयूथ स्टोर",
@@ -193,10 +194,10 @@ const hi: StoreContent = {
   pilot: {
     kicker: "बिलासपुर पायलट",
     title: "एक जीती-जागती हकीकत",
-    body: "iYouth Store कोई नया प्रयोग नहीं है। बिलासपुर जिले में पायलट प्रोजेक्ट के अंतर्गत पहले से 30 से अधिक iYouth Store सफलतापूर्वक संचालित हो रहे हैं। ये स्टोर जिले के अलग-अलग गाँवों में महिलाओं द्वारा चलाए जा रहे हैं।",
+    body: `iYouth Store कोई नया प्रयोग नहीं है। बिलासपुर जिले में पायलट प्रोजेक्ट के अंतर्गत पहले से ${facts.liveStores} से अधिक iYouth Store सफलतापूर्वक संचालित हो रहे हैं। ये स्टोर जिले के अलग-अलग गाँवों में महिलाओं द्वारा चलाए जा रहे हैं।`,
     liveLabel: "सक्रिय iYouth Store, बिलासपुर जिले में",
     doneTitle: "पायलट फेज़ (पूर्ण)",
-    done: ["बिलासपुर जिले के गाँवों में महिला उद्यमियों द्वारा संचालित", "30+ स्टोर सफलतापूर्वक चल रहे हैं", "मॉडल की व्यावहारिकता सिद्ध"],
+    done: ["बिलासपुर जिले के गाँवों में महिला उद्यमियों द्वारा संचालित", `${facts.liveStores}+ स्टोर सफलतापूर्वक चल रहे हैं`, "मॉडल की व्यावहारिकता सिद्ध"],
     openTitle: "अब सभी के लिए खुला",
     open: ["गाँव के युवा पुरुष", "गाँव की महिलाएँ", "बिलासपुर शहर के उद्यमी", "कोई भी इच्छुक व्यक्ति"],
   },

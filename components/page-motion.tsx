@@ -7,6 +7,21 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const DURATION = 600;
 const MAX_STAGGER_MS = 360;
 const RESCUE_MS = 3000;
+const LINE_GAP_MS = 90;
+
+/** Wraps each word of a text-only heading in a span and returns the spans grouped by the line they wrapped onto. */
+function splitLines(el: HTMLElement, text: string): HTMLElement[][] {
+  const words = text.trim().split(/\s+/).map((word) => {
+    const span = document.createElement("span");
+    span.textContent = word;
+    span.style.display = "inline-block";
+    return span;
+  });
+  el.replaceChildren(...words.flatMap((span, i) => (i ? [" ", span] : [span])));
+  const lines = new Map<number, HTMLElement[]>();
+  words.forEach((span) => lines.set(span.offsetTop, [...(lines.get(span.offsetTop) ?? []), span]));
+  return [...lines.values()];
+}
 
 const hide = (els: Element[]) => els.forEach((el) => ((el as HTMLElement).style.opacity = "0"));
 const show = (els: Element[]) => els.forEach((el) => (el as HTMLElement).style.removeProperty("opacity"));
@@ -16,6 +31,7 @@ const show = (els: Element[]) => els.forEach((el) => (el as HTMLElement).style.r
  *   data-enter   page-opening blocks, played once on load, staggered
  *   data-stagger children of this element rise in one after another when it scrolls into view
  *   data-reveal  this element rises in when it scrolls into view
+ *   data-lines   a text-only heading rises in line by line when it scrolls into view (skipped inside the blocks above)
  * Anime.js v4's WAAPI build is loaded lazily (about 3 KB), so nothing animates on the main thread.
  * Reduced-motion users get the markup as served; if the chunk fails or frames never render, items are shown again.
  */
@@ -28,7 +44,11 @@ export function PageMotion() {
     const enter = [...root.querySelectorAll("[data-enter]")];
     const groups = [...root.querySelectorAll("[data-stagger]")].map((el) => ({ el, items: [...el.children] }));
     const singles = [...root.querySelectorAll("[data-reveal]")];
-    const pending = [...enter, ...groups.flatMap((g) => g.items), ...singles];
+    const headings = ([...root.querySelectorAll("[data-lines]")] as HTMLElement[])
+      .filter((el) => !el.children.length && !el.closest("[data-enter], [data-reveal], [data-stagger] > *"))
+      .map((el) => ({ el, text: el.textContent ?? "" }));
+    const restore = () => headings.forEach(({ el, text }) => el.children.length && el.replaceChildren(text));
+    const pending = [...enter, ...groups.flatMap((g) => g.items), ...singles, ...headings.map((h) => h.el)];
     if (!pending.length) return;
 
     hide(pending);
@@ -43,13 +63,13 @@ export function PageMotion() {
         return r.top < window.innerHeight && r.bottom > 0;
       };
       groups.filter((g) => onScreen(g.el)).forEach((g) => show(g.items));
-      show(singles.filter(onScreen));
+      show([...singles, ...headings.map((h) => h.el)].filter(onScreen));
     }, RESCUE_MS);
 
     Promise.all([import("animejs/waapi"), import("animejs/utils")])
       .then(([{ waapi }, { stagger }]) => {
         if (!alive) return;
-        const play = (targets: Element[], distance: number, step: number) => {
+        const play = (targets: Element[], distance: number, step: number, delay = 0, done?: () => void) => {
           if (!targets.length) return;
           const gap = Math.min(step, MAX_STAGGER_MS / Math.max(1, targets.length - 1));
           running.push(
@@ -57,9 +77,12 @@ export function PageMotion() {
               opacity: [0, 1],
               translate: [`0px ${distance}px`, "0px 0px"],
               duration: DURATION,
-              delay: stagger(gap),
+              delay: stagger(gap, { start: delay }),
               ease: EASE,
-              onComplete: () => show(targets),
+              onComplete: () => {
+                show(targets);
+                done?.();
+              },
             }),
           );
         };
@@ -69,11 +92,22 @@ export function PageMotion() {
         const itemsOf = new Map<Element, Element[]>();
         groups.forEach((g) => itemsOf.set(g.el, g.items));
         singles.forEach((el) => itemsOf.set(el, [el]));
+        const textOf = new Map(headings.map((h) => [h.el as Element, h.text]));
         io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
               io?.unobserve(entry.target);
+              const text = textOf.get(entry.target);
+              if (text !== undefined) {
+                const el = entry.target as HTMLElement;
+                const lines = splitLines(el, text);
+                hide(lines.flat());
+                show([el]);
+                // the heading goes back to plain text once its last line has landed, so it rewraps normally on resize
+                lines.forEach((line, i) => play(line, 20, 0, i * LINE_GAP_MS, i === lines.length - 1 ? () => el.replaceChildren(text) : undefined));
+                continue;
+              }
               const items = itemsOf.get(entry.target) ?? [];
               play(items, 24, 60);
             }
@@ -81,14 +115,19 @@ export function PageMotion() {
           { rootMargin: "0px 0px -8% 0px" },
         );
         itemsOf.forEach((_, el) => io?.observe(el));
+        headings.forEach((h) => io?.observe(h.el));
       })
-      .catch(() => show(pending));
+      .catch(() => {
+        restore();
+        show(pending);
+      });
 
     return () => {
       alive = false;
       window.clearTimeout(rescue);
       io?.disconnect();
       running.forEach((a) => a.cancel());
+      restore();
       show(pending);
     };
   }, []);

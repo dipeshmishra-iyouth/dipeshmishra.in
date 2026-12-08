@@ -36,7 +36,7 @@ There is no database or CMS. Content is typed and lives in the repository, so a 
 **Prerequisites**: Node.js 22 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-git clone https://github.com/iyouth-official/dipeshmishra.in.git
+git clone https://github.com/dipeshmishra-iyouth/dipeshmishra.in.git
 cd dipeshmishra.in
 pnpm install
 cp .env.example .env.local

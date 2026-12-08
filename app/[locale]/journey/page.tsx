@@ -19,7 +19,7 @@ function Entry({ id, year, title, future, children, media }: { id: string; year:
     <section id={id} aria-labelledby={`${id}-h`} className="relative scroll-mt-32 pb-16 pl-8 md:pl-12">
       <span
         aria-hidden="true"
-        className={`absolute -left-[9px] top-3 size-4 rounded-full ${future ? "border-2 border-dashed border-cobalt-700 bg-white" : "bg-navy-700"}`}
+        className={`rail-dot absolute -left-[9px] top-3 size-4 rounded-full ${future ? "border-2 border-dashed border-cobalt-700 bg-white" : "bg-navy-700"}`}
       />
       <p data-reveal className="font-serif text-display-xl text-cobalt-600">{year}</p>
       <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

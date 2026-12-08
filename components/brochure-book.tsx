@@ -28,7 +28,7 @@ export type BrochureLabels = {
 
 type BrochureBookProps = { alt: string; caption: string; labels: BrochureLabels };
 
-const ROUND = "inline-flex size-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-lg hover:bg-ice-50 disabled:opacity-40";
+const ROUND = "inline-flex size-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-lg hover:bg-ice-50 aria-disabled:opacity-40";
 
 /** Brochure cover. Desktop: opens a book whose leaves turn in 3D through all four pages. Phones: offers the PDF. */
 export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
@@ -122,18 +122,22 @@ export function BrochureBook({ alt, caption, labels }: BrochureBookProps) {
         <button type="button" onClick={hide} aria-label={labels.close} className={`${ROUND} fixed right-4 top-4 z-10`}>
           <CloseIcon />
         </button>
+        {/* The faces are hidden from assistive tech, so say which pages are showing. */}
+        <p className="sr-only" aria-live="polite">
+          {labels.page} {step === 0 ? "1" : step === 1 ? "2–3" : "4"}
+        </p>
         <div className="book" data-step={step}>
           {leaf(1, 2, 3)}
           {leaf(0, 0, 1)}
         </div>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => turn(-1)} disabled={step === 0} aria-label={labels.prev} className={ROUND}>
+          <button type="button" onClick={() => turn(-1)} aria-disabled={step === 0} aria-label={labels.prev} className={ROUND}>
             <ChevronLeftIcon />
           </button>
           <a href={PDF} download className="inline-flex min-h-11 items-center rounded-full bg-butter-100 text-navy-700 ring-1 ring-inset ring-navy-700/20 hover:bg-butter-300 px-5 text-sm font-semibold">
             {labels.download}
           </a>
-          <button type="button" onClick={() => turn(1)} disabled={step === LAST} aria-label={labels.next} className={ROUND}>
+          <button type="button" onClick={() => turn(1)} aria-disabled={step === LAST} aria-label={labels.next} className={ROUND}>
             <ChevronRightIcon />
           </button>
         </div>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { HomeContent } from "@/content/home";
 import { TiltTile } from "../tilt-tile";
-import { ButtonLink, Container } from "../ui";
+import { ButtonLink, Container, Marked } from "../ui";
 import { SignatureInk } from "./signature-ink";
 
 const BRUSH_MASK = { WebkitMaskImage: "url(/media/brush.webp)", maskImage: "url(/media/brush.webp)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" };
@@ -41,7 +41,7 @@ function RoleStamp({ text }: { text: string }) {
 /** Layered portrait: glow, dot grid, an outline arch and an ice plate offset behind the photo, a lit B&W portrait that leans with the mouse, and the role stamp. */
 function HeroPortrait({ alt, role }: { alt: string; role: string }) {
   return (
-    <div className="relative isolate order-1 mx-auto w-full max-w-[15rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
+    <div className="hero-depth relative isolate order-1 mx-auto w-full max-w-[15rem] sm:max-w-[22rem] lg:order-2 lg:max-w-none">
       <div className="absolute -inset-12 -z-10 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-cobalt-400)_20%,transparent),transparent)]" aria-hidden="true" />
       <div className="hero-dots absolute -left-7 -top-7 -z-10 h-28 w-28 text-cobalt-400/70 sm:h-36 sm:w-36" aria-hidden="true" />
       <div className={`absolute -bottom-4 -left-4 -z-10 size-full bg-ice-100 ${ARCH}`} aria-hidden="true" />
@@ -80,7 +80,7 @@ export function Hero({ locale, copy, name }: { locale: Locale; copy: HomeContent
           </div>
 
           <blockquote className="mt-6 max-w-xl border-l-4 border-cobalt-400 pl-5 font-quote text-[clamp(1.125rem,0.9rem+0.9vw,1.5rem)] font-semibold text-ink-900">
-            {copy.quote}
+            <Marked text={copy.quote} />
           </blockquote>
 
           <div className="mt-8 flex flex-wrap gap-3">

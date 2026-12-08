@@ -1,5 +1,6 @@
 import { homeContent } from "@/content/home";
 import { JsonLd } from "@/components/json-ld";
+import { PageMotion } from "@/components/page-motion";
 import { siteGraph } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { Bento, Connect, Platforms, ProofStrip, StoreBand, Ventures, Vision, Watch } from "@/components/home/sections";
@@ -10,6 +11,7 @@ export default async function HomePage() {
   const copy = homeContent[locale];
   return (
     <>
+      <PageMotion />
       <JsonLd data={siteGraph(locale, dict.meta.description)} />
       <Hero locale={locale} copy={copy.hero} name={dict.meta.siteName} />
       <ProofStrip items={copy.proof} />

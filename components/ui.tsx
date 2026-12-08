@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { ArrowUpRightIcon, LearnChevron } from "./icons";
+import { ArrowRightIcon, ArrowUpRightIcon, LearnChevron } from "./icons";
 import Magnet from "./magnet";
 import { Tactile } from "./tactile";
 
@@ -31,6 +31,7 @@ export function ButtonLink({ variant = "primary", external, className = "", chil
   const link = (
     <Link {...rest} {...ext} className={`${BASE} ${VARIANTS[variant]} ${className}`}>
       {children}
+      {!external && variant === "primary" && <ArrowRightIcon size={16} className="arrow-nudge" />}
       {external && <ArrowUpRightIcon size={16} className="transition-transform duration-[var(--duration-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
     </Link>
   );
@@ -91,6 +92,7 @@ export function SectionHead({ kicker, title, note, tone = "light", as: Tag = "h2
         )}
         <Tag
           id={id}
+          data-lines
           className={`mt-2 font-serif text-display-l [overflow-wrap:break-word] ${dark ? "text-white" : "text-ink-900"}`}
         >
           {title}
@@ -102,6 +104,22 @@ export function SectionHead({ kicker, title, note, tone = "light", as: Tag = "h2
         </p>
       )}
     </div>
+  );
+}
+
+/** Renders copy with [[double brackets]] around a phrase as that phrase over a hand-drawn line. */
+export function Marked({ text }: { text: string }) {
+  return text.split(/\[\[(.+?)\]\]/).map((part, i) =>
+    i % 2 ? (
+      <mark key={i} className="hl">
+        {part}
+        <svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none">
+          <path d="M0 15 Q 25 5, 50 15 T 100 12" pathLength={1} />
+        </svg>
+      </mark>
+    ) : (
+      part
+    ),
   );
 }
 

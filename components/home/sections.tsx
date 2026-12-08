@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/app/[locale]/dictionaries";
 import type { HomeContent } from "@/content/home";
 import { facts, platforms } from "@/lib/facts";
+import { LOGOS } from "@/lib/logos";
 import { BentoTile, HashtagCard, PlatformCard } from "../cards";
 import { Marquee } from "../marquee";
 import { TiltTile } from "../tilt-tile";
@@ -36,19 +37,14 @@ export function ProofStrip({ items }: { items: HomeContent["proof"] }) {
   );
 }
 
-const LOGOS: Record<string, { src: string; alt: string } | undefined> = {
-  cyf: { src: "/media/logo-cyf.webp", alt: "Chhattisgarh Youth Federation logo" },
-  casa: { src: "/media/logo-casa.webp", alt: "Chhattisgarh Adventure Sports Association logo" },
-};
-
 export function Ventures({ locale, copy }: { locale: Locale; copy: HomeContent["ventures"] }) {
   return (
     <section className={SECTION} aria-labelledby="ventures-h">
       <Container className="space-y-10">
         <SectionHead id="ventures-h" kicker={copy.kicker} title={copy.title} note={copy.note} />
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul data-stagger className="grid gap-4 md:grid-cols-2">
           {copy.cards.map((card) => {
-            const logo = LOGOS[card.id];
+            const logo = (LOGOS as Record<string, { src: string; alt: string } | undefined>)[card.id];
             return (
               <li key={card.id}>
                 <HashtagCard
@@ -118,8 +114,8 @@ export function Bento({ locale, copy, dict }: { locale: Locale; copy: HomeConten
     <section className={SECTION} aria-labelledby="bento-h">
       <Container className="space-y-10">
         <SectionHead id="bento-h" kicker={copy.kicker} title={copy.title} />
-        <div className="grid gap-4 md:grid-cols-3 md:grid-rows-[auto_auto]">
-          <BentoTile label={copy.quoteLabel}>
+        <div className="grid gap-4 md:grid-cols-3">
+          <BentoTile label={copy.quoteLabel} className="md:row-span-2">
             <p className="font-serif text-display-m text-ink-900">{copy.equation}</p>
           </BentoTile>
 
@@ -141,7 +137,7 @@ export function Bento({ locale, copy, dict }: { locale: Locale; copy: HomeConten
             </p>
           </BentoTile>
 
-          <BentoTile tone="navy" className="md:col-span-2">
+          <BentoTile tone="navy" className="md:col-span-3">
             <p lang="hi" className="font-serif text-display-l text-white">
               {dict.home.slogan}
             </p>
@@ -180,7 +176,7 @@ export function Watch({ copy, dict }: { copy: HomeContent["watch"]; dict: Dictio
     <section className={SECTION} aria-labelledby="watch-h">
       <Container className="space-y-10">
         <SectionHead id="watch-h" kicker={copy.kicker} title={copy.title} note={copy.note} />
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="grid gap-6 md:grid-cols-3">
           {facts.videos.map((id, i) => (
             <li key={id}>
               <VideoFacade id={id} title={copy.videos[i]} playLabel={dict.a11y.play} />
@@ -198,7 +194,7 @@ export function Vision({ locale, copy }: { locale: Locale; copy: HomeContent["vi
     <section className="pb-16 md:pb-24" aria-labelledby="vision-h">
       <Container className="space-y-10">
         <SectionHead id="vision-h" kicker={copy.kicker} title={copy.title} />
-        <ol className="grid gap-8 md:grid-cols-4 md:gap-6">
+        <ol data-stagger className="grid gap-8 md:grid-cols-4 md:gap-6">
           {copy.phases.map((text, i) => (
             <li key={text} className="relative min-w-0 border-t-4 border-cobalt-400 pt-4">
               <span className="font-serif text-display-m text-cobalt-600">{String(i + 1).padStart(2, "0")}</span>
@@ -217,7 +213,7 @@ export function Connect({ locale, copy }: { locale: Locale; copy: HomeContent["c
     <section className="relative isolate overflow-hidden bg-ice-50 py-20 md:py-28" aria-labelledby="connect-h">
       <Container className="grid items-center gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0">
-          <h2 id="connect-h" className="font-serif text-display-l">
+          <h2 id="connect-h" data-lines className="font-serif text-display-l">
             {copy.title}
           </h2>
           <p className="mt-4 max-w-xl text-lead">{copy.body}</p>

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { facts } from "@/lib/facts";
 import type { BrochureLabels } from "@/components/brochure-book";
 
 // Home page copy; numbers live in lib/facts.ts.
@@ -55,13 +56,13 @@ const en: HomeContent = {
   hero: {
     role: "Founder & CEO, iYouth Pvt. Ltd.",
     orgs: "Founder, Chhattisgarh Youth Federation and Chhattisgarh Adventure Sports Association",
-    quote: "Youth are not just the future of India — they are the driving force of India's present growth story.",
+    quote: "Youth are not just the future of India — they are the [[driving force]] of India's present growth story.",
     portraitAlt: "Portrait of Dipesh Mishra",
     partner: "Partner with us",
     explore: "Explore the ventures",
   },
   proof: [
-    { id: "stores", value: "30+", label: "live iYouth Stores" },
+    { id: "stores", value: `${facts.liveStores}+`, label: "live iYouth Stores" },
     { id: "since", value: "2012", label: "working with Chhattisgarh's youth since" },
     { id: "institutions", value: "3", label: "institutions founded" },
     { id: "platforms", value: "9", label: "youth platforms, 4 of them live" },
@@ -101,9 +102,9 @@ const en: HomeContent = {
   store: {
     kicker: "iYouth Store",
     title: "Your store, your business, your future",
-    note: "A multi-category retail store model, proven by 30+ women-run stores in Bilaspur district, in partnership with District Administration, Bilaspur. Now open to everyone 18 and over.",
+    note: `A multi-category retail store model, proven by ${facts.liveStores}+ women-run stores in Bilaspur district, in partnership with District Administration, Bilaspur. Now open to everyone 18 and over.`,
     cards: [
-      "30+ live stores in Bilaspur district, run by women",
+      `${facts.liveStores}+ live stores in Bilaspur district, run by women`,
       "Open to village youth, women, city entrepreneurs, families and existing shopkeepers",
       "Two formats: Basic for ₹3.50 lakh, Standard for ₹5.00 lakh",
       "You choose your own stock on iyouthstore.in",
@@ -188,13 +189,13 @@ const hi: HomeContent = {
   hero: {
     role: "संस्थापक एवं सीईओ, आईयूथ प्रा. लि.",
     orgs: "संस्थापक, छत्तीसगढ़ यूथ फेडरेशन एवं छत्तीसगढ़ एडवेंचर स्पोर्ट्स एसोसिएशन",
-    quote: "युवा सिर्फ़ भारत का भविष्य नहीं हैं — वे भारत की आज की विकास गाथा की प्रेरक शक्ति हैं।",
+    quote: "युवा सिर्फ़ भारत का भविष्य नहीं हैं — वे भारत की आज की विकास गाथा की [[प्रेरक शक्ति]] हैं।",
     portraitAlt: "दीपेश मिश्रा का चित्र",
     partner: "साथ जुड़ें",
     explore: "संस्थाओं को जानें",
   },
   proof: [
-    { id: "stores", value: "30+", label: "चालू आईयूथ स्टोर" },
+    { id: "stores", value: `${facts.liveStores}+`, label: "चालू आईयूथ स्टोर" },
     { id: "since", value: "2012", label: "से छत्तीसगढ़ के युवाओं के साथ काम" },
     { id: "institutions", value: "3", label: "संस्थाओं की स्थापना" },
     { id: "platforms", value: "9", label: "युवा प्लेटफ़ॉर्म, जिनमें 4 चालू" },
@@ -234,9 +235,9 @@ const hi: HomeContent = {
   store: {
     kicker: "आईयूथ स्टोर",
     title: "अपना स्टोर • अपना व्यवसाय • अपना भविष्य",
-    note: "मल्टी-कैटेगरी रिटेल स्टोर मॉडल, जिसे बिलासपुर जिले में महिलाओं द्वारा संचालित 30+ स्टोर ने सिद्ध किया है, जिला प्रशासन, बिलासपुर के साथ साझेदारी में। अब 18 वर्ष या उससे अधिक हर किसी के लिए।",
+    note: `मल्टी-कैटेगरी रिटेल स्टोर मॉडल, जिसे बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ स्टोर ने सिद्ध किया है, जिला प्रशासन, बिलासपुर के साथ साझेदारी में। अब 18 वर्ष या उससे अधिक हर किसी के लिए।`,
     cards: [
-      "बिलासपुर जिले में महिलाओं द्वारा संचालित 30+ सक्रिय स्टोर",
+      `बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ सक्रिय स्टोर`,
       "गाँव के युवा, महिलाएँ, शहरी उद्यमी, परिवार और मौजूदा दुकानदार, सभी के लिए",
       "दो फॉर्मेट: बेसिक ₹3.50 लाख, स्टैंडर्ड ₹5.00 लाख",
       "अपना स्टॉक आप खुद iyouthstore.in पर चुनें",

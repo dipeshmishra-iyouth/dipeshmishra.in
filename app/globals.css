@@ -481,3 +481,67 @@ body:has(.site-header[data-hidden="false"]) .era-nav {
 @media (prefers-reduced-motion: reduce) {
   .book, .book-leaf { transition: none; }
 }
+
+/* ---- Page-to-page crossfade (template.tsx). Clicks pass through to the live page while it runs. ---- */
+::view-transition { pointer-events: none; }
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--duration-fast);
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Hand-drawn cobalt line under a key phrase: static by default, drawn left to right where motion is welcome. */
+.hl {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  background: none;
+}
+.hl svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.3em;
+  width: 100%;
+  height: 0.5em;
+  overflow: visible;
+  pointer-events: none;
+}
+.hl path {
+  fill: none;
+  stroke: var(--color-cobalt-700);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+@keyframes hl-draw { from { stroke-dashoffset: 1; } }
+@keyframes hero-depth { to { translate: 0 56px; } }
+@keyframes rail-dot {
+  from { scale: 0.55; box-shadow: 0 0 0 0 transparent; }
+  to { scale: 1; box-shadow: 0 0 0 5px var(--color-butter-300); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* waits for the signature to finish writing */
+  .hl path { animation: hl-draw 700ms var(--ease-in-out) 1.6s backwards; }
+  @media (hover: hover) {
+    .arrow-nudge { transition: translate var(--duration-fast) var(--ease-smooth-out); }
+    .group:hover .arrow-nudge { translate: 4px 0; }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero portrait trails the text by a few pixels as the page scrolls away. */
+    .hero-depth { animation: hero-depth linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* Journey markers light up as they rise past the lower third of the screen, about where the rail fill reaches them. */
+    .rail-dot { animation: rail-dot linear both; animation-timeline: view(); animation-range: entry 100% cover 35%; }
+  }
+}

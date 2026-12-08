@@ -13,6 +13,8 @@ export function VideoFacade({ id, title, playLabel }: VideoFacadeProps) {
     <div className="relative aspect-video overflow-hidden rounded-[var(--radius-image)] bg-ink-900">
       {playing ? (
         <iframe
+          // The play button unmounts on click; move focus into the player so it is not lost.
+          ref={(el) => el?.focus()}
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
