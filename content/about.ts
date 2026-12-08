@@ -15,7 +15,7 @@ const en: AboutContent = {
   meta: {
     title: "About",
     description:
-      "Dipesh Mishra is a youth-focused entrepreneur and institution builder: Founder & CEO of iYouth Pvt. Ltd. and Founder of the Chhattisgarh Youth Federation and the Chhattisgarh Adventure Sports Association.",
+      "Dipesh Mishra, youth-focused entrepreneur: Founder & CEO of iYouth Pvt. Ltd., founder of the Chhattisgarh Youth Federation and Adventure Sports Association.",
   },
   hero: {
     kicker: "About",
@@ -78,7 +78,7 @@ const hi: AboutContent = {
   meta: {
     title: "परिचय",
     description:
-      "दीपेश मिश्रा युवाओं पर केंद्रित उद्यमी और संस्था-निर्माता हैं: आईयूथ प्रा. लि. के संस्थापक एवं सीईओ तथा छत्तीसगढ़ यूथ फेडरेशन और छत्तीसगढ़ एडवेंचर स्पोर्ट्स एसोसिएशन के संस्थापक।",
+      "दीपेश मिश्रा युवाओं पर केंद्रित उद्यमी हैं: आईयूथ प्रा. लि. के संस्थापक एवं सीईओ तथा छत्तीसगढ़ यूथ फेडरेशन और एडवेंचर स्पोर्ट्स एसोसिएशन के संस्थापक।",
   },
   hero: {
     kicker: "परिचय",

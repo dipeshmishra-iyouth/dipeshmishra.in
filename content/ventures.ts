@@ -29,7 +29,7 @@ const en: VenturesContent = {
   meta: {
     title: "Ventures",
     description:
-      "Three institutions with one mission: iYouth Pvt. Ltd., the Chhattisgarh Youth Federation and the Chhattisgarh Adventure Sports Association, plus nine youth platforms.",
+      "Three institutions, one mission: iYouth Pvt. Ltd., the Chhattisgarh Youth Federation and Adventure Sports Association, plus nine youth platforms.",
   },
   hero: {
     kicker: "Ventures",

@@ -31,7 +31,7 @@ const en: StoreContent = {
   meta: {
     title: "iYouth Store",
     description:
-      `A multi-category retail store you run yourself. Proven by ${facts.liveStores}+ women-run stores in Bilaspur district and now open to everyone 18 and over, in two formats from ₹3.50 lakh.`,
+      `A multi-category retail store you run yourself. Proven by ${facts.liveStores}+ women-run stores in Bilaspur district, now open to everyone 18 and over, from ₹3.50 lakh.`,
   },
   hero: {
     kicker: "iYouth Store",
@@ -180,7 +180,7 @@ const hi: StoreContent = {
   meta: {
     title: "आईयूथ स्टोर",
     description:
-      `अपना मल्टी-कैटेगरी रिटेल स्टोर। बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ स्टोर से सिद्ध मॉडल, अब 18 वर्ष या उससे अधिक हर किसी के लिए, ₹3.50 लाख से शुरू दो फॉर्मेट में।`,
+      `अपना मल्टी-कैटेगरी रिटेल स्टोर। बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ स्टोर से सिद्ध मॉडल, अब 18 वर्ष या उससे अधिक हर किसी के लिए, ₹3.50 लाख से शुरू।`,
   },
   hero: {
     kicker: "आईयूथ स्टोर",
