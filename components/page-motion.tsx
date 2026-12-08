@@ -47,7 +47,12 @@ export function PageMotion() {
     const headings = ([...root.querySelectorAll("[data-lines]")] as HTMLElement[])
       .filter((el) => !el.children.length && !el.closest("[data-enter], [data-reveal], [data-stagger] > *"))
       .map((el) => ({ el, text: el.textContent ?? "" }));
-    const restore = () => headings.forEach(({ el, text }) => el.children.length && el.replaceChildren(text));
+    const restore = () =>
+      headings.forEach(({ el, text }) => {
+        if (!el.children.length) return;
+        el.replaceChildren(text);
+        el.removeAttribute("aria-label");
+      });
     const pending = [...enter, ...groups.flatMap((g) => g.items), ...singles, ...headings.map((h) => h.el)];
     if (!pending.length) return;
 
@@ -69,7 +74,7 @@ export function PageMotion() {
     Promise.all([import("animejs/waapi"), import("animejs/utils")])
       .then(([{ waapi }, { stagger }]) => {
         if (!alive) return;
-        const play = (targets: Element[], distance: number, step: number, delay = 0, done?: () => void) => {
+        const play = (targets: Element[], distance: number, step: number) => {
           if (!targets.length) return;
           const gap = Math.min(step, MAX_STAGGER_MS / Math.max(1, targets.length - 1));
           running.push(
@@ -77,12 +82,9 @@ export function PageMotion() {
               opacity: [0, 1],
               translate: [`0px ${distance}px`, "0px 0px"],
               duration: DURATION,
-              delay: stagger(gap, { start: delay }),
+              delay: stagger(gap),
               ease: EASE,
-              onComplete: () => {
-                show(targets);
-                done?.();
-              },
+              onComplete: () => show(targets),
             }),
           );
         };
@@ -102,10 +104,23 @@ export function PageMotion() {
               if (text !== undefined) {
                 const el = entry.target as HTMLElement;
                 const lines = splitLines(el, text);
-                hide(lines.flat());
+                el.setAttribute("aria-label", text);
                 show([el]);
-                // the heading goes back to plain text once its last line has landed, so it rewraps normally on resize
-                lines.forEach((line, i) => play(line, 20, 0, i * LINE_GAP_MS, i === lines.length - 1 ? () => el.replaceChildren(text) : undefined));
+                // Native animations with a backwards fill: nothing is swapped or restyled once a line is visible,
+                // which is what made the heading blink in Safari. The word spans stay and wrap like plain text.
+                lines.forEach((line, i) =>
+                  line.forEach((word) =>
+                    running.push(
+                      word.animate(
+                        [
+                          { opacity: 0, translate: "0 20px" },
+                          { opacity: 1, translate: "0 0" },
+                        ],
+                        { duration: DURATION, delay: i * LINE_GAP_MS, easing: EASE, fill: "backwards" },
+                      ),
+                    ),
+                  ),
+                );
                 continue;
               }
               const items = itemsOf.get(entry.target) ?? [];
