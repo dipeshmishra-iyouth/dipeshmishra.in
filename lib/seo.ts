@@ -1,7 +1,11 @@
 import type { Locale } from "./i18n";
 import { facts } from "./facts";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://dipeshmishra.in").replace(/\/$/, "");
+// || so an empty env value falls back too
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://dipeshmishra.in").replace(/\/$/, "");
+
+/** Name shown in social previews, matching the tab title's suffix in each language. */
+export const SITE_NAME: Record<Locale, string> = { en: "Dipesh Mishra", hi: "दीपेश मिश्रा" };
 
 /** Locale codes for hreflang and Open Graph, targeted at India. */
 export const HREFLANG: Record<Locale, string> = { en: "en-IN", hi: "hi-IN" };

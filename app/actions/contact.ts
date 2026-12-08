@@ -2,12 +2,13 @@
 
 import { headers } from "next/headers";
 import { contactSchema } from "@/lib/contact-schema";
-import type { ContactField, ContactState } from "@/lib/contact-topics";
+import { HONEYPOT_FIELD, type ContactField, type ContactState } from "@/lib/contact-topics";
 import { facts } from "@/lib/facts";
 import { allow } from "@/lib/rate-limit";
 
 const FIELDS = ["name", "email", "phone", "topic", "message"] as const;
 const DEFAULT_FROM = "Website <noreply@dipeshmishra.in>";
+const SEND_TIMEOUT_MS = 10_000;
 
 const read = (data: FormData, key: string) => String(data.get(key) ?? "").trim();
 
@@ -27,18 +28,30 @@ async function deliver(values: Record<string, string>): Promise<boolean> {
     return true;
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM ?? DEFAULT_FROM, to: [to], reply_to: values.email, subject, text }),
-  });
-  if (!res.ok) console.error(`Contact form: Resend answered ${res.status}`);
-  return res.ok;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      // || so an empty env value falls back too
+      body: JSON.stringify({ from: process.env.CONTACT_FROM || DEFAULT_FROM, to: [to], reply_to: values.email, subject, text }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    });
+    if (!res.ok) console.error(`Contact form: Resend answered ${res.status}`);
+    return res.ok;
+  } catch (error) {
+    // Network failure or timeout: the form shows its own "could not send" message and keeps what was typed.
+    console.error(`Contact form: could not reach Resend (${error instanceof Error ? error.name : "unknown"})`);
+    return false;
+  }
 }
 
 export async function sendContact(_prev: ContactState, data: FormData): Promise<ContactState> {
   // Honeypot: bots fill the hidden field. Answer "sent" so they learn nothing.
-  if (read(data, "website")) return { status: "sent" };
+  if (read(data, HONEYPOT_FIELD)) {
+    // Logged so a real enquiry dropped by autofill is at least visible in the host logs.
+    console.warn("Contact form: honeypot tripped, enquiry dropped");
+    return { status: "sent" };
+  }
 
   const values = Object.fromEntries(FIELDS.map((f) => [f, read(data, f)]));
   const parsed = contactSchema.safeParse(values);

@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { sendContact } from "@/app/actions/contact";
 import type { ContactContent } from "@/content/contact";
-import { TOPICS, type ContactField, type ContactState, type Topic } from "@/lib/contact-topics";
+import { HONEYPOT_FIELD, TOPICS, type ContactField, type ContactState, type Topic } from "@/lib/contact-topics";
 
 type ContactFormProps = { copy: Pick<ContactContent, "form" | "errors" | "success">; initialTopic: Topic };
 
@@ -88,8 +88,8 @@ export function ContactForm({ copy, initialTopic }: ContactFormProps) {
       {/* Honeypot: hidden from people and screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px]">
         <label>
-          Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
         </label>
       </div>
 

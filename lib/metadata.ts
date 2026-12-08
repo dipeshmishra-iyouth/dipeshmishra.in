@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { Locale } from "./i18n";
-import { OG_IMAGE, OG_LOCALE, languageAlternates } from "./seo";
+import { OG_IMAGE, OG_LOCALE, SITE_NAME, languageAlternates } from "./seo";
 
 /** Title, description, hreflang alternates and social preview for one page ("" is the home page). */
 export function pageMetadata(locale: Locale, path: string, title: string, description: string): Metadata {
   const tail = path ? `/${path}` : "";
-  const social = path ? `${title} · Dipesh Mishra` : title;
+  const social = path ? `${title} · ${SITE_NAME[locale]}` : title;
   return {
     title,
     description,
@@ -15,7 +15,7 @@ export function pageMetadata(locale: Locale, path: string, title: string, descri
       title: social,
       description,
       url: `/${locale}${tail}`,
-      siteName: "Dipesh Mishra",
+      siteName: SITE_NAME[locale],
       locale: OG_LOCALE[locale],
       images: [OG_IMAGE],
     },
