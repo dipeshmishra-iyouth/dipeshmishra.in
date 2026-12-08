@@ -539,8 +539,10 @@ body:has(.site-header[data-hidden="false"]) .era-nav {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Hero portrait trails the text by a few pixels as the page scrolls away. */
-    .hero-depth { animation: hero-depth linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    /* Hero portrait trails the text by a few pixels as the page scrolls away. Side-by-side layout only: stacked, it would slide onto the name. */
+    @media (min-width: 1024px) {
+      .hero-depth { animation: hero-depth linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    }
     /* Journey markers light up as they rise past the lower third of the screen, about where the rail fill reaches them. */
     .rail-dot { animation: rail-dot linear both; animation-timeline: view(); animation-range: entry 100% cover 35%; }
   }
