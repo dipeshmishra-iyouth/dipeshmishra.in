@@ -1,10 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 
-// GSAP and the loop component load only when the ribbon is about to scroll into view.
-const TextLoop = dynamic(() => import("../text-loop"), { ssr: false });
+type TextLoopProps = Record<string, string | number | boolean>;
 
 const CY = 260; // vertical centre of the component's 1200 x 520 viewBox
 const STEP = 320;
@@ -29,7 +27,7 @@ type RibbonLoopProps = { text: string };
  */
 export function RibbonLoop({ text }: RibbonLoopProps) {
   const box = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  const [TextLoop, setTextLoop] = useState<ComponentType<TextLoopProps> | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -37,8 +35,10 @@ export function RibbonLoop({ text }: RibbonLoopProps) {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setNear(true);
         io.disconnect();
+        // GSAP and the loop component load only when the ribbon is about to scroll into view. A plain import, not
+        // next/dynamic: its Suspense reveal counts as a page update and crossfades the whole page mid-scroll.
+        import("../text-loop").then((m) => setTextLoop(() => m.default as ComponentType<TextLoopProps>)).catch(() => {});
       },
       { rootMargin: "400px" },
     );
@@ -48,7 +48,7 @@ export function RibbonLoop({ text }: RibbonLoopProps) {
 
   return (
     <div ref={box} aria-hidden="true" className="ribbon-loop pointer-events-none absolute left-1/2 top-1/2 -z-10 h-36 w-[200vw] -translate-x-1/2 -translate-y-1/2 sm:h-44 lg:h-52">
-      {near && (
+      {TextLoop && (
         <TextLoop
           text={text}
           path={WAVE_PATH}
