@@ -11,6 +11,7 @@ import {
   SmartphoneIcon,
   UsersIcon,
 } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ButtonLink, Container, SectionHead } from "@/components/ui";
 import { facts } from "@/lib/facts";
@@ -49,6 +50,17 @@ export default async function IyouthStorePage() {
   const copy = storeContent[locale];
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: copy.faq.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <PageHero
         kicker={copy.hero.kicker}
         title={<span lang="hi">{copy.hero.title}</span>}

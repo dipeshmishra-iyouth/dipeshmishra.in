@@ -31,6 +31,9 @@ const ORGS = [
   { id: "casa", name: "Chhattisgarh Adventure Sports Association", founded: "2012", logo: "/media/logo-casa.webp" },
 ] as const;
 
+// Bump when the home page copy changes; search engines read it as the profile's last update.
+const PROFILE_UPDATED = "2026-12-14";
+
 /** One JSON-LD graph: the site, Dipesh Mishra and the three institutions he founded. */
 export function siteGraph(locale: Locale, description: string) {
   const personId = abs("/#person");
@@ -57,8 +60,16 @@ export function siteGraph(locale: Locale, description: string) {
         jobTitle: "Founder & CEO, iYouth Pvt. Ltd.",
         worksFor: { "@id": abs("/#org-iyouth") },
         address: { "@type": "PostalAddress", addressLocality: "Raipur", addressRegion: "Chhattisgarh", addressCountry: "IN" },
-        areaServed: region,
         sameAs: Object.values(facts.social),
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": abs(`/${locale}#profile`),
+        url: abs(`/${locale}`),
+        inLanguage: HREFLANG[locale],
+        isPartOf: { "@id": abs("/#website") },
+        mainEntity: { "@id": personId },
+        dateModified: PROFILE_UPDATED,
       },
       ...ORGS.map((org) => ({
         "@type": "Organization",
@@ -68,7 +79,8 @@ export function siteGraph(locale: Locale, description: string) {
         logo: abs(org.logo),
         founder: { "@id": personId },
         areaServed: region,
-        ...("url" in org ? { url: org.url } : {}),
+        // institutions without a confirmed site of their own point at their section here
+        url: "url" in org ? org.url : abs(`/${locale}/ventures#${org.id}`),
         ...("locality" in org
           ? { address: { "@type": "PostalAddress", addressLocality: org.locality, addressRegion: "Chhattisgarh", addressCountry: "IN" } }
           : {}),

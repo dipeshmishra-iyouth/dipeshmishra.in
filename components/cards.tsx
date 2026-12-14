@@ -31,6 +31,8 @@ export function HashtagCard({ title, body, href, more, mark }: HashtagCardProps)
           className="t-learn inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink-900 hover:bg-navy-700 hover:text-white"
         >
           {more}
+          {/* names the target for screen readers and crawlers; every card shares the visible label */}
+          <span className="sr-only">: {title}</span>
           <LearnChevron />
         </Link>
       </Tactile>
