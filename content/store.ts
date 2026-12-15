@@ -29,7 +29,7 @@ export type StoreContent = {
 
 const en: StoreContent = {
   meta: {
-    title: "iYouth Store",
+    title: "iYouth Store: run your own retail store",
     description:
       `A multi-category retail store you run yourself. Proven by ${facts.liveStores}+ women-run stores in Bilaspur district, now open to everyone 18 and over, from ₹3.50 lakh.`,
   },
@@ -178,7 +178,7 @@ const en: StoreContent = {
 
 const hi: StoreContent = {
   meta: {
-    title: "आईयूथ स्टोर",
+    title: "आईयूथ स्टोर: अपना रिटेल स्टोर",
     description:
       `अपना मल्टी-कैटेगरी रिटेल स्टोर। बिलासपुर जिले में महिलाओं द्वारा संचालित ${facts.liveStores}+ स्टोर से सिद्ध मॉडल, अब 18 वर्ष या उससे अधिक हर किसी के लिए, ₹3.50 लाख से शुरू।`,
   },

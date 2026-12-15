@@ -32,7 +32,12 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      // Bing reads the language from this header more than from hreflang
+      { source: "/en/:path*", headers: [{ key: "Content-Language", value: "en-IN" }] },
+      { source: "/hi/:path*", headers: [{ key: "Content-Language", value: "hi-IN" }] },
+    ];
   },
   async redirects() {
     return Object.entries(OLD_URLS).map(([source, destination]) => ({ source, destination, permanent: true }));

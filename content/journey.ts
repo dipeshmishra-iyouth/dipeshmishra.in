@@ -16,7 +16,7 @@ export type JourneyContent = {
 
 const en: JourneyContent = {
   meta: {
-    title: "Journey",
+    title: "Journey: 2012 to Vision 2030",
     description: "From the founding of the Chhattisgarh Youth Federation and Adventure Sports Association in 2012 to iYouth Pvt. Ltd. in 2026 and the Vision 2030 roadmap.",
   },
   hero: { kicker: "Journey", title: "From 2012 to Vision 2030", note: "Youth work since 2012, and the four phases ahead." },
@@ -53,7 +53,7 @@ const en: JourneyContent = {
 
 const hi: JourneyContent = {
   meta: {
-    title: "यात्रा",
+    title: "यात्रा: 2012 से विज़न 2030 तक",
     description: "2012 में छत्तीसगढ़ यूथ फेडरेशन और एडवेंचर स्पोर्ट्स एसोसिएशन की स्थापना से 2026 में आईयूथ प्रा. लि. और विज़न 2030 की रूपरेखा तक।",
   },
   hero: { kicker: "यात्रा", title: "2012 से विज़न 2030 तक", note: "2012 से युवा कार्य, और आगे के चार चरण।" },

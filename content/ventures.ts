@@ -27,7 +27,7 @@ const REGISTERED_HI = "छत्तीसगढ़ सोसायटी रज�
 
 const en: VenturesContent = {
   meta: {
-    title: "Ventures",
+    title: "Ventures: three institutions, one mission",
     description:
       "Three institutions, one mission: iYouth Pvt. Ltd., the Chhattisgarh Youth Federation and Adventure Sports Association, plus nine youth platforms.",
   },
@@ -97,7 +97,7 @@ const en: VenturesContent = {
 
 const hi: VenturesContent = {
   meta: {
-    title: "संस्थाएँ",
+    title: "संस्थाएँ: एक लक्ष्य, तीन संस्थाएँ",
     description:
       "एक लक्ष्य, तीन संस्थाएँ: आईयूथ प्रा. लि., छत्तीसगढ़ यूथ फेडरेशन और छत्तीसगढ़ एडवेंचर स्पोर्ट्स एसोसिएशन, साथ में नौ युवा प्लेटफ़ॉर्म।",
   },

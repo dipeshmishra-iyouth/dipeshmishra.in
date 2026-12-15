@@ -84,17 +84,19 @@ type SectionHeadProps = {
 /** narendramodi.in pattern: a kicker, a large serif statement, an optional side note on a cobalt rule. */
 export function SectionHead({ kicker, title, note, tone = "light", as: Tag = "h2", id }: SectionHeadProps) {
   const dark = tone === "dark";
+  const isPageTitle = Tag === "h1";
+  const kickerClass = `text-kicker font-bold ${dark ? "text-butter-100" : "text-cobalt-700"}`;
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-end">
       <div className="min-w-0">
-        {kicker && (
-          <p className={`text-kicker font-bold ${dark ? "text-butter-100" : "text-cobalt-700"}`}>{kicker}</p>
-        )}
+        {kicker && !isPageTitle && <p className={kickerClass}>{kicker}</p>}
         <Tag
           id={id}
           data-lines
-          className={`mt-2 font-serif text-display-l [overflow-wrap:break-word] ${dark ? "text-white" : "text-ink-900"}`}
+          className={`font-serif text-display-l [overflow-wrap:break-word] ${isPageTitle ? "" : "mt-2"} ${dark ? "text-white" : "text-ink-900"}`}
         >
+          {/* the page name sits inside the h1 so the heading says what the page is, not only its slogan */}
+          {kicker && isPageTitle && <span className={`mb-2 block font-sans leading-normal ${kickerClass}`}>{kicker} </span>}
           {title}
         </Tag>
       </div>

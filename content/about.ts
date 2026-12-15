@@ -13,7 +13,7 @@ export type AboutContent = {
 
 const en: AboutContent = {
   meta: {
-    title: "About",
+    title: "About: Founder & CEO of iYouth Pvt. Ltd.",
     description:
       "Dipesh Mishra, youth-focused entrepreneur: Founder & CEO of iYouth Pvt. Ltd., founder of the Chhattisgarh Youth Federation and Adventure Sports Association.",
   },
@@ -76,7 +76,7 @@ const en: AboutContent = {
 
 const hi: AboutContent = {
   meta: {
-    title: "परिचय",
+    title: "परिचय: संस्थापक एवं सीईओ, आईयूथ प्रा. लि.",
     description:
       "दीपेश मिश्रा युवाओं पर केंद्रित उद्यमी हैं: आईयूथ प्रा. लि. के संस्थापक एवं सीईओ तथा छत्तीसगढ़ यूथ फेडरेशन और एडवेंचर स्पोर्ट्स एसोसिएशन के संस्थापक।",
   },

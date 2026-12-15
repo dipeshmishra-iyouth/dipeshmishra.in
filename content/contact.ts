@@ -22,7 +22,7 @@ export type ContactContent = {
 
 const en: ContactContent = {
   meta: {
-    title: "Contact",
+    title: "Contact: partnerships, counselling and media",
     description: "Write to Dipesh Mishra's office about partnerships, youth counselling, business advisory, the iYouth Store or media.",
   },
   hero: {
@@ -63,7 +63,7 @@ const en: ContactContent = {
 
 const hi: ContactContent = {
   meta: {
-    title: "संपर्क",
+    title: "संपर्क: साझेदारी, परामर्श और मीडिया",
     description: "साझेदारी, युवा परामर्श, व्यवसाय सलाह, आईयूथ स्टोर या मीडिया के बारे में दीपेश मिश्रा के कार्यालय को लिखें।",
   },
   hero: {

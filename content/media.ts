@@ -15,7 +15,7 @@ export type MediaContent = {
 
 const en: MediaContent = {
   meta: {
-    title: "Media",
+    title: "Media: photos, videos and documents",
     description: "Photos, videos and documents from Dipesh Mishra's work with youth, the Chhattisgarh Youth Federation, the Adventure Sports Association and iYouth.",
   },
   hero: { kicker: "Media", title: "Photos, videos and documents", note: "From the field, the meeting room and the iYouth Store brochure." },
@@ -42,7 +42,7 @@ const en: MediaContent = {
 
 const hi: MediaContent = {
   meta: {
-    title: "मीडिया",
+    title: "मीडिया: तस्वीरें, वीडियो और दस्तावेज़",
     description: "दीपेश मिश्रा के युवा कार्य, छत्तीसगढ़ यूथ फेडरेशन, एडवेंचर स्पोर्ट्स एसोसिएशन और आईयूथ की तस्वीरें, वीडियो और दस्तावेज़।",
   },
   hero: { kicker: "मीडिया", title: "तस्वीरें, वीडियो और दस्तावेज़", note: "ज़मीन से, बैठकों से और आईयूथ स्टोर की ब्रोशर से।" },

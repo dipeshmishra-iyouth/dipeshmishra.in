@@ -19,7 +19,7 @@ export type ServicesContent = {
 
 const en: ServicesContent = {
   meta: {
-    title: "Services",
+    title: "Services: free youth counselling and advisory",
     description: "Free youth counselling and entrepreneur advisory with Dipesh Mishra: career clarity, skill pathways, business models and growth roadmaps.",
   },
   hero: {
@@ -69,7 +69,7 @@ const en: ServicesContent = {
 
 const hi: ServicesContent = {
   meta: {
-    title: "सेवाएँ",
+    title: "सेवाएँ: निःशुल्क युवा परामर्श और उद्यमी सलाह",
     description: "दीपेश मिश्रा के साथ निःशुल्क युवा परामर्श और उद्यमी सलाह: करियर की स्पष्टता, कौशल की राह, व्यवसाय मॉडल और विकास की रूपरेखा।",
   },
   hero: {
