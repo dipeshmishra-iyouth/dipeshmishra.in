@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { storeContent } from "@/content/store";
+import { writingContent } from "@/content/writing";
 import { HoverTilt } from "@/components/hover-tilt";
 import {
   BookIcon,
@@ -13,7 +14,7 @@ import {
 } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
-import { ButtonLink, Container, SectionHead } from "@/components/ui";
+import { ButtonLink, Container, MoreLink, SectionHead } from "@/components/ui";
 import { facts } from "@/lib/facts";
 import { pageMetadata } from "@/lib/metadata";
 import { pageGraph } from "@/lib/seo";
@@ -251,6 +252,7 @@ export default async function IyouthStorePage() {
               </details>
             ))}
           </div>
+          <MoreLink href={`/${locale}/writing`}>{writingContent[locale].hero.title}</MoreLink>
         </Container>
       </section>
 

@@ -23,6 +23,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         { label: f.aboutDipesh, href: p("about") },
         { label: f.journey, href: p("journey") },
         { label: f.media, href: p("media") },
+        { label: f.writing, href: p("writing") },
       ],
     },
     {

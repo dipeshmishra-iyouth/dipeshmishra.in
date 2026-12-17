@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n";
 import { facts } from "./facts";
+import { ARTICLE_SLUGS } from "./articles";
 
 // || so an empty env value falls back too
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://dipeshmishra.in").replace(/\/$/, "");
@@ -14,7 +15,7 @@ export const OG_LOCALE: Record<Locale, string> = { en: "en_IN", hi: "hi_IN" };
 export const OG_IMAGE = { url: "/media/og.jpg", width: 1200, height: 630 };
 
 /** Pages that exist per locale, for the sitemap and hreflang alternates. "" is the home page. */
-export const PAGES = ["", "about", "ventures", "iyouth-store", "services", "journey", "media", "contact"] as const;
+export const PAGES = ["", "about", "ventures", "iyouth-store", "services", "journey", "media", "contact", "writing", ...ARTICLE_SLUGS.map((slug) => `writing/${slug}`)] as const;
 
 /** hreflang map for one page path, with x-default pointing at English. */
 export function languageAlternates(path: string): Record<string, string> {

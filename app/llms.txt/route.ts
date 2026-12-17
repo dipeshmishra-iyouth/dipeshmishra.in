@@ -6,6 +6,7 @@ import { mediaContent } from "@/content/media";
 import { servicesContent } from "@/content/services";
 import { storeContent } from "@/content/store";
 import { venturesContent } from "@/content/ventures";
+import { writingContent } from "@/content/writing";
 import { facts } from "@/lib/facts";
 import { SITE_URL } from "@/lib/seo";
 
@@ -30,6 +31,10 @@ export function GET() {
     "## Pages",
     "",
     ...PAGES.map(([path, content]) => `- [${content.en.meta.title}](${SITE_URL}/en/${path}): ${content.en.meta.description}`),
+    "",
+    "## Writing",
+    "",
+    ...writingContent.en.articles.map((a) => `- [${a.title}](${SITE_URL}/en/writing/${a.slug}): ${a.description}`),
     "",
     "## Hindi",
     "",
