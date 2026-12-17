@@ -2,10 +2,12 @@ import Image from "next/image";
 import { aboutContent } from "@/content/about";
 import { CtaBand } from "@/components/cta-band";
 import { HashtagCard } from "@/components/cards";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { Container, SectionHead } from "@/components/ui";
 import { LOGOS, type LogoId } from "@/lib/logos";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -19,6 +21,7 @@ export default async function AboutPage() {
   const copy = aboutContent[locale];
   return (
     <>
+      <JsonLd data={pageGraph(locale, "about", copy.meta, "AboutPage")} />
       <PageHero
         kicker={copy.hero.kicker}
         title={copy.hero.title}

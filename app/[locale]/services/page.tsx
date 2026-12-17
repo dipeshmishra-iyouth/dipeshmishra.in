@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { servicesContent } from "@/content/services";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ButtonLink, Container } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
+import { PERSON_ID, pageGraph } from "@/lib/seo";
 import { getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -16,6 +18,7 @@ export default async function ServicesPage() {
   const copy = servicesContent[locale];
   return (
     <>
+      <JsonLd data={pageGraph(locale, "services", copy.meta, "WebPage", copy.cards.map((card) => ({ "@type": "Service", name: card.title, description: card.lead, provider: { "@id": PERSON_ID } })))} />
       <PageHero
         kicker={copy.hero.kicker}
         title={copy.hero.title}

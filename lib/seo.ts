@@ -34,9 +34,48 @@ const ORGS = [
 // Bump when the home page copy changes; search engines read it as the profile's last update.
 const PROFILE_UPDATED = "2026-12-14";
 
+export const PERSON_ID = abs("/#person");
+
+type PageKind = "WebPage" | "AboutPage" | "ContactPage";
+
+/**
+ * JSON-LD for one inner page: the page itself and short pointers back to the site and to
+ * Dipesh Mishra (both are described in full on the home page).
+ * No BreadcrumbList: Google's policy is to mark up only what the page shows, and no trail is shown.
+ * `extra` takes page-specific nodes such as services.
+ */
+export function pageGraph(
+  locale: Locale,
+  path: string,
+  meta: { title: string; description: string },
+  kind: PageKind = "WebPage",
+  extra: object[] = [],
+) {
+  const home = abs(`/${locale}`);
+  const url = `${home}/${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": kind,
+        "@id": `${url}#webpage`,
+        url,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: HREFLANG[locale],
+        isPartOf: { "@id": abs("/#website") },
+        [kind === "AboutPage" ? "mainEntity" : "about"]: { "@id": PERSON_ID },
+      },
+      { "@type": "WebSite", "@id": abs("/#website"), url: home, name: "Dipesh Mishra" },
+      { "@type": "Person", "@id": PERSON_ID, name: "Dipesh Mishra", alternateName: "दीपेश मिश्रा", url: home },
+      ...extra,
+    ],
+  };
+}
+
 /** One JSON-LD graph: the site, Dipesh Mishra and the three institutions he founded. */
 export function siteGraph(locale: Locale, description: string) {
-  const personId = abs("/#person");
+  const personId = PERSON_ID;
   const region = { "@type": "AdministrativeArea", name: "Chhattisgarh", containedInPlace: { "@type": "Country", name: "India" } };
   return {
     "@context": "https://schema.org",

@@ -16,6 +16,7 @@ import { PageHero } from "@/components/page-hero";
 import { ButtonLink, Container, SectionHead } from "@/components/ui";
 import { facts } from "@/lib/facts";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getLocale } from "../dictionaries";
 
 const MODEL_ICONS = { book: BookIcon, phone: SmartphoneIcon, bag: ShoppingBagIcon, monitor: MonitorIcon, file: FileTextIcon, users: UsersIcon };
@@ -50,6 +51,7 @@ export default async function IyouthStorePage() {
   const copy = storeContent[locale];
   return (
     <>
+      <JsonLd data={pageGraph(locale, "iyouth-store", copy.meta)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

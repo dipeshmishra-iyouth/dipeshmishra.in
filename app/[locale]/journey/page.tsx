@@ -1,10 +1,12 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { journeyContent } from "@/content/journey";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ButtonLink, Container } from "@/components/ui";
 import { LOGOS } from "@/lib/logos";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -41,6 +43,7 @@ export default async function JourneyPage() {
   const copy = journeyContent[locale];
   return (
     <>
+      <JsonLd data={pageGraph(locale, "journey", copy.meta)} />
       <PageHero kicker={copy.hero.kicker} title={copy.hero.title} note={copy.hero.note} />
 
       <nav aria-label={copy.eraNav} className="era-nav sticky z-30 border-b border-line bg-white/95 backdrop-blur">

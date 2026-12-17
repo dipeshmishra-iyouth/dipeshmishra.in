@@ -1,5 +1,6 @@
 import { homeContent } from "@/content/home";
 import { mediaContent } from "@/content/media";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { PhotoGrid } from "@/components/photo-grid";
 import { Tabs } from "@/components/tabs";
@@ -7,6 +8,7 @@ import { VideoFacade } from "@/components/video-facade";
 import { Container } from "@/components/ui";
 import { facts } from "@/lib/facts";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getDictionary, getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -55,6 +57,7 @@ export default async function MediaPage() {
 
   return (
     <>
+      <JsonLd data={pageGraph(locale, "media", copy.meta)} />
       <PageHero kicker={copy.hero.kicker} title={copy.hero.title} note={copy.hero.note} />
       <section className="py-16 md:py-24" aria-label={copy.hero.kicker}>
         <Container>

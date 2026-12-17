@@ -2,11 +2,13 @@ import Image from "next/image";
 import { homeContent } from "@/content/home";
 import { venturesContent, type VenturesContent } from "@/content/ventures";
 import { PlatformCard } from "@/components/cards";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { Container, SectionHead } from "@/components/ui";
 import { platforms } from "@/lib/facts";
 import { LOGOS } from "@/lib/logos";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getDictionary, getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -77,6 +79,7 @@ export default async function VenturesPage() {
   const platformCopy = homeContent[locale].platforms;
   return (
     <>
+      <JsonLd data={pageGraph(locale, "ventures", copy.meta)} />
       <PageHero kicker={copy.hero.kicker} title={copy.hero.title} note={copy.hero.note} />
       {copy.institutions.map((institution, i) => (
         <InstitutionSection key={institution.id} institution={institution} labels={copy.labels} index={i} />

@@ -3,11 +3,13 @@ import { contactContent } from "@/content/contact";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
 import { MailIcon, MapPinIcon, MessageIcon, PhoneIcon } from "@/components/icons";
+import { JsonLd } from "@/components/json-ld";
 import { PageMotion } from "@/components/page-motion";
 import { Container, SectionHead } from "@/components/ui";
 import { isTopic } from "@/lib/contact-topics";
 import { facts } from "@/lib/facts";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/seo";
 import { getDictionary, getLocale } from "../dictionaries";
 
 export async function generateMetadata() {
@@ -30,6 +32,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/[locale]
   const icon = "mt-1 shrink-0 text-cobalt-700";
   return (
     <section className="py-14 md:py-20" aria-label={copy.hero.kicker}>
+      <JsonLd data={pageGraph(locale, "contact", copy.meta, "ContactPage")} />
       <PageMotion />
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
         <div className="min-w-0 space-y-8">
