@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         </main>
         <SiteFooter locale={locale} dict={dict} />
         <WhatsAppFab label={dict.a11y.whatsapp} />
+        <Analytics />
       </body>
     </html>
   );
