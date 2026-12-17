@@ -69,10 +69,11 @@ export function PlatformCard({ domain, body, status, statusLabel, externalLabel 
       href={`https://www.${domain}/`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${domain}, ${externalLabel}`}
       className={`${cls} transition-[border-color,transform] duration-[var(--duration-fast)] hover:-translate-y-1 hover:border-cobalt-700`}
     >
       {inner}
+      {/* appended, not an aria-label: a label would replace the card's visible text for screen readers */}
+      <span className="sr-only">{externalLabel}</span>
     </a>
   ) : (
     <div className={cls}>{inner}</div>

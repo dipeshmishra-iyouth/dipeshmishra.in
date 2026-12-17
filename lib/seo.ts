@@ -32,7 +32,8 @@ const ORGS = [
 ] as const;
 
 // Bump when the home page copy changes; search engines read it as the profile's last update.
-const PROFILE_UPDATED = "2026-12-14";
+// Full date-time with the India offset: Google's ProfilePage check rejects a bare date.
+const PROFILE_UPDATED = "2026-12-14T00:00:00+05:30";
 
 export const PERSON_ID = abs("/#person");
 
