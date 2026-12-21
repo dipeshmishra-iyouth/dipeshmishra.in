@@ -25,7 +25,8 @@ export function VideoFacade({ id, title, playLabel }: VideoFacadeProps) {
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full" aria-label={`${playLabel}: ${title}`}>
           <Image
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
-            alt=""
+            // the button's label is what screen readers announce; this is for image search
+            alt={title}
             fill
             sizes="(min-width: 1024px) 380px, 90vw"
             className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
