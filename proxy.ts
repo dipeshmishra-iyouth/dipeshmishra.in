@@ -14,7 +14,9 @@ export function proxy(request: NextRequest) {
 
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  // Permanent, so search engines file the page under its /en or /hi address instead of keeping both.
+  // no-store, because the target depends on the visitor's language and a browser must not pin it.
+  return NextResponse.redirect(url, { status: 308, headers: { "Cache-Control": "no-store", Vary: "Accept-Language, Cookie" } });
 }
 
 export const config = {
