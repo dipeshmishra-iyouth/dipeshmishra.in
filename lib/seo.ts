@@ -37,6 +37,8 @@ const ORGS = [
 const PROFILE_UPDATED = "2026-12-14T00:00:00+05:30";
 
 export const PERSON_ID = abs("/#person");
+// The Hindi name and the other common English spelling, so searches for either find the same person.
+const PERSON_ALT_NAMES = ["दीपेश मिश्रा", "Deepesh Mishra"];
 
 type PageKind = "WebPage" | "AboutPage" | "ContactPage";
 
@@ -69,7 +71,7 @@ export function pageGraph(
         [kind === "AboutPage" ? "mainEntity" : "about"]: { "@id": PERSON_ID },
       },
       { "@type": "WebSite", "@id": abs("/#website"), url: home, name: "Dipesh Mishra" },
-      { "@type": "Person", "@id": PERSON_ID, name: "Dipesh Mishra", alternateName: "दीपेश मिश्रा", url: home },
+      { "@type": "Person", "@id": PERSON_ID, name: "Dipesh Mishra", alternateName: PERSON_ALT_NAMES, url: home },
       ...extra,
     ],
   };
@@ -94,7 +96,7 @@ export function siteGraph(locale: Locale, description: string) {
         "@type": "Person",
         "@id": personId,
         name: "Dipesh Mishra",
-        alternateName: "दीपेश मिश्रा",
+        alternateName: PERSON_ALT_NAMES,
         url: abs(`/${locale}`),
         image: abs("/media/dipesh-portrait.webp"),
         description,
