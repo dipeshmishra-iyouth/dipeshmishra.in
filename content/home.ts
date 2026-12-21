@@ -9,6 +9,7 @@ export type HomeContent = {
     orgs: string;
     quote: string;
     portraitAlt: string;
+    signatureAlt: string;
     partner: string;
     explore: string;
   };
@@ -58,6 +59,7 @@ const en: HomeContent = {
     orgs: "Founder, Chhattisgarh Youth Federation and Chhattisgarh Adventure Sports Association",
     quote: "Youth are not just the future of India — they are the [[driving force]] of India's present growth story.",
     portraitAlt: "Portrait of Dipesh Mishra",
+    signatureAlt: "Signature of Dipesh Mishra",
     partner: "Partner with us",
     explore: "Explore the ventures",
   },
@@ -191,6 +193,7 @@ const hi: HomeContent = {
     orgs: "संस्थापक, छत्तीसगढ़ यूथ फेडरेशन एवं छत्तीसगढ़ एडवेंचर स्पोर्ट्स एसोसिएशन",
     quote: "युवा सिर्फ़ भारत का भविष्य नहीं हैं — वे भारत की आज की विकास गाथा की [[प्रेरक शक्ति]] हैं।",
     portraitAlt: "दीपेश मिश्रा का चित्र",
+    signatureAlt: "दीपेश मिश्रा के हस्ताक्षर",
     partner: "साथ जुड़ें",
     explore: "संस्थाओं को जानें",
   },

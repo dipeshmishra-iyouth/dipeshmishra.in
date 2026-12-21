@@ -9,11 +9,11 @@ const BRUSH_MASK = { WebkitMaskImage: "url(/media/brush.webp)", maskImage: "url(
 const ARCH = "rounded-t-[999px] rounded-b-[2rem]";
 
 /** Dry-brush cobalt stroke (scripts/make_brush.mjs) carrying Dipesh's signature, black ink scan inverted to white. */
-function SignatureBrush() {
+function SignatureBrush({ alt }: { alt: string }) {
   return (
     <div className="relative aspect-[1600/470] w-[min(100%,28rem)] sm:w-[min(100%,36rem)]" aria-hidden="true">
       <div className="absolute inset-0 bg-cobalt-700" style={BRUSH_MASK} />
-      <SignatureInk className="absolute left-1/2 top-1/2 h-auto w-[64%] sm:w-[55%] -translate-x-1/2 -translate-y-1/2 invert drop-shadow-[0_0_0.8px_#fff] drop-shadow-[0_0_0.6px_#fff]" />
+      <SignatureInk alt={alt} className="absolute left-1/2 top-1/2 h-auto w-[64%] sm:w-[55%] -translate-x-1/2 -translate-y-1/2 invert drop-shadow-[0_0_0.8px_#fff] drop-shadow-[0_0_0.6px_#fff]" />
     </div>
   );
 }
@@ -76,7 +76,7 @@ export function Hero({ locale, copy, name }: { locale: Locale; copy: HomeContent
           <p className="mt-1 max-w-xl text-ink-500">{copy.orgs}</p>
 
           <div className="mt-8">
-            <SignatureBrush />
+            <SignatureBrush alt={copy.signatureAlt} />
           </div>
 
           <blockquote className="mt-6 max-w-xl border-l-4 border-cobalt-400 pl-5 font-quote text-[clamp(1.125rem,0.9rem+0.9vw,1.5rem)] font-semibold text-ink-900">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 /** Starts the write-on animation only once the signature has actually loaded, so it never just pops in. */
-export function SignatureInk({ className }: { className: string }) {
+export function SignatureInk({ className, alt }: { className: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);
   const img = useRef<HTMLImageElement>(null);
   // A preloaded or cached image can finish before hydration, when onLoad has already been missed.
@@ -14,7 +14,7 @@ export function SignatureInk({ className }: { className: string }) {
   return (
     <Image
       src="/media/signature.webp"
-      alt=""
+      alt={alt}
       width={1081}
       height={325}
       ref={img}
