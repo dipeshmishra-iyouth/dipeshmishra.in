@@ -23,7 +23,7 @@ export type ContactContent = {
 const en: ContactContent = {
   meta: {
     title: "Contact: partnerships, counselling and media",
-    description: "Write to Dipesh Mishra's office about partnerships, youth counselling, business advisory, the iYouth Store or media.",
+    description: "Write to Dipesh Mishra's office in Raipur about partnerships, youth counselling, business advisory, the iYouth Store or media. Replies within 2 working days.",
   },
   hero: {
     kicker: "Contact",
@@ -64,7 +64,7 @@ const en: ContactContent = {
 const hi: ContactContent = {
   meta: {
     title: "संपर्क: साझेदारी, परामर्श और मीडिया",
-    description: "साझेदारी, युवा परामर्श, व्यवसाय सलाह, आईयूथ स्टोर या मीडिया के बारे में दीपेश मिश्रा के कार्यालय को लिखें।",
+    description: "साझेदारी, युवा परामर्श, व्यवसाय सलाह, आईयूथ स्टोर या मीडिया के बारे में दीपेश मिश्रा के रायपुर कार्यालय को लिखें। उत्तर 2 कार्य दिवसों के भीतर मिलता है।",
   },
   hero: {
     kicker: "संपर्क",

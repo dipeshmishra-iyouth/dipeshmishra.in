@@ -190,7 +190,7 @@ function build(s: StoreContent, t: typeof enText): Article[] {
 const en: WritingContent = {
   meta: {
     title: "Writing: plain guides to the iYouth Store",
-    description: "Short guides to the iYouth Store: what it is, what it costs and the questions people ask before they apply.",
+    description: "Short guides to the iYouth Store: what it is, what the Basic and Standard formats cost, and what people ask before they apply, with figures from the brochure.",
   },
   hero: {
     kicker: "Writing",
@@ -211,7 +211,7 @@ const en: WritingContent = {
 const hi: WritingContent = {
   meta: {
     title: "लेख: iYouth Store की सीधी जानकारी",
-    description: "iYouth Store पर छोटे लेख: स्टोर क्या है, लागत कितनी है और आवेदन से पहले लोग क्या पूछते हैं।",
+    description: "iYouth Store पर छोटे लेख: स्टोर क्या है, बेसिक और स्टैंडर्ड फॉर्मेट की लागत कितनी है और आवेदन से पहले लोग क्या पूछते हैं। आँकड़े स्टोर के ब्रोशर से हैं।",
   },
   hero: {
     kicker: "लेख",
