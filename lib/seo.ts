@@ -98,7 +98,7 @@ export function siteGraph(locale: Locale, description: string) {
         name: "Dipesh Mishra",
         alternateName: PERSON_ALT_NAMES,
         url: abs(`/${locale}`),
-        image: abs("/media/dipesh-portrait.webp"),
+        image: abs("/media/dipesh-hero.webp"),
         description,
         jobTitle: "Founder & CEO, iYouth Pvt. Ltd.",
         worksFor: { "@id": abs("/#org-iyouth") },

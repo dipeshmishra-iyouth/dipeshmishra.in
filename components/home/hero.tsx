@@ -50,7 +50,7 @@ function HeroPortrait({ alt, role }: { alt: string; role: string }) {
       <TiltTile className="tilt-flat">
         <div className={`relative aspect-[4/5] overflow-hidden bg-ink-900 shadow-[0_30px_60px_-30px_rgb(26_42_59/0.55)] ${ARCH}`}>
           <Image
-            src="/media/dipesh-portrait.webp"
+            src="/media/dipesh-hero.webp"
             alt={alt}
             fill
             priority
