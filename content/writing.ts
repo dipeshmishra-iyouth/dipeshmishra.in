@@ -78,7 +78,7 @@ const enText = {
     income: "Is income guaranteed?",
     apply: "How do I apply?",
   },
-  apply: `Applications are taken on iyouthstore.in. The store helpline is ${facts.storeHelpline}.`,
+  apply: `Applications are taken on info.iyouthstore.in. The store helpline is ${facts.storeHelpline}.`,
 };
 
 const hiText: typeof enText = {
@@ -129,7 +129,7 @@ const hiText: typeof enText = {
     income: "क्या आय की गारंटी है?",
     apply: "आवेदन कैसे करें?",
   },
-  apply: `आवेदन iyouthstore.in पर लिए जाते हैं। स्टोर हेल्पलाइन: ${facts.storeHelpline}।`,
+  apply: `आवेदन info.iyouthstore.in पर लिए जाते हैं। स्टोर हेल्पलाइन: ${facts.storeHelpline}।`,
 };
 
 function build(s: StoreContent, t: typeof enText): Article[] {

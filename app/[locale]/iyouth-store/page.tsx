@@ -21,7 +21,6 @@ import { pageGraph } from "@/lib/seo";
 import { getLocale } from "../dictionaries";
 
 const MODEL_ICONS = { book: BookIcon, phone: SmartphoneIcon, bag: ShoppingBagIcon, monitor: MonitorIcon, file: FileTextIcon, users: UsersIcon };
-const STORE_URL = "https://www.iyouthstore.in/";
 const BROCHURE_PDF = "/media/brochure/iyouth-store-brochure.pdf";
 const SECTION = "py-16 md:py-24";
 const CARD = "lift rounded-[var(--radius-card)] p-6";
@@ -50,6 +49,7 @@ function Steps({ items }: { items: { title: string; body: string }[] }) {
 export default async function IyouthStorePage() {
   const locale = await getLocale();
   const copy = storeContent[locale];
+  const applyUrl = `https://info.iyouthstore.in/${locale}#enquiry`;
   return (
     <>
       <JsonLd data={pageGraph(locale, "iyouth-store", copy.meta)} />
@@ -82,7 +82,7 @@ export default async function IyouthStorePage() {
         }
       >
         <div className="flex flex-wrap items-center gap-3">
-          <ButtonLink href={STORE_URL} external>
+          <ButtonLink href={applyUrl} external>
             {copy.hero.apply}
           </ButtonLink>
           <ButtonLink href={BROCHURE_PDF} variant="outline" download prefetch={false}>
@@ -288,7 +288,7 @@ export default async function IyouthStorePage() {
               </a>
             </p>
           </div>
-          <ButtonLink href={STORE_URL} external>
+          <ButtonLink href={applyUrl} external>
             {copy.cta.apply}
           </ButtonLink>
         </Container>

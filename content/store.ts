@@ -38,7 +38,7 @@ const en: StoreContent = {
     title: "अपना स्टोर • अपना व्यवसाय • अपना भविष्य",
     sub: "Your store, your business, your future. Village or city, young man or woman: anyone 18 or over can open an iYouth Store.",
     badge: "In partnership with District Administration, Bilaspur and the Chhattisgarh Youth Federation.",
-    apply: "Apply on iyouthstore.in",
+    apply: "Apply on info.iyouthstore.in",
     download: "Download the brochure (PDF, 5 MB)",
     photoAlt: "Cover of the iYouth Store brochure",
   },
@@ -173,7 +173,7 @@ const en: StoreContent = {
     photoAlt: "Women and officials cutting a red ribbon at the District Co-ordination Centre",
     caption: "Ribbon-cutting at the District Co-ordination Centre",
   },
-  cta: { title: "Start your iYouth Store today", apply: "Apply on iyouthstore.in", helpline: "Helpline" },
+  cta: { title: "Start your iYouth Store today", apply: "Apply on info.iyouthstore.in", helpline: "Helpline" },
 };
 
 const hi: StoreContent = {
@@ -187,7 +187,7 @@ const hi: StoreContent = {
     title: "अपना स्टोर • अपना व्यवसाय • अपना भविष्य",
     sub: "गाँव हो या शहर, युवा हो या महिला: हर कोई खोल सकता है अपना iYouth Store।",
     badge: "जिला प्रशासन, बिलासपुर और छत्तीसगढ़ यूथ फेडरेशन के साथ साझेदारी में।",
-    apply: "iyouthstore.in पर आवेदन करें",
+    apply: "info.iyouthstore.in पर आवेदन करें",
     download: "ब्रोशर डाउनलोड करें (PDF, 5 MB)",
     photoAlt: "आईयूथ स्टोर ब्रोशर का कवर",
   },
@@ -322,7 +322,7 @@ const hi: StoreContent = {
     photoAlt: "जिला समन्वय केंद्र में महिलाएँ और अधिकारी लाल फीता काटते हुए",
     caption: "जिला समन्वय केंद्र में फीता काटने का क्षण",
   },
-  cta: { title: "आज ही अपना iYouth Store शुरू करें", apply: "iyouthstore.in पर आवेदन करें", helpline: "हेल्पलाइन" },
+  cta: { title: "आज ही अपना iYouth Store शुरू करें", apply: "info.iyouthstore.in पर आवेदन करें", helpline: "हेल्पलाइन" },
 };
 
 export const storeContent: Record<Locale, StoreContent> = { en, hi };
